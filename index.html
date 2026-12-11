@@ -186,6 +186,7 @@ a{color:var(--accent);text-decoration:none}
 
 <style>
 .sec{padding:96px 0}
+@media (max-width:640px){.sec{padding:64px 0}}
 .eyebrow{margin:0 0 10px;text-align:center;font-size:14px;font-weight:600;color:var(--accent)}
 .h2{margin:0 auto;text-align:center;max-width:720px;font-size:clamp(30px,5vw,48px);line-height:1.1;letter-spacing:-.03em}
 .lead{margin:16px auto 0;text-align:center;max-width:560px;color:var(--ink-2);font-size:18px}
@@ -218,7 +219,7 @@ a{color:var(--accent);text-decoration:none}
 .plan.free{border:2px solid var(--accent);box-shadow:0 24px 60px -30px rgba(42,140,240,.45)}
 .plan.soon{background:var(--bg-soft)}
 .plan.soon .dim{opacity:.6}
-.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;padding:5px 11px;border-radius:999px}
+.tag{display:inline-block;align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.04em;padding:5px 11px;border-radius:999px}
 .plan h3{margin:14px 0 4px;font-size:24px;letter-spacing:-.02em}
 .price{font-size:40px;font-weight:700;letter-spacing:-.03em;margin:10px 0 2px}
 .price small{font-size:15px;font-weight:500;color:var(--ink-3)}
@@ -259,7 +260,7 @@ a{color:var(--accent);text-decoration:none}
       <div class="rv plan soon">
         <span class="tag" style="background:var(--sky);color:var(--soon)">COMING SOON</span>
         <h3 class="dim">Group</h3>
-        <div class="price dim">ติดต่อเรา</div>
+        <div class="price dim">฿— <small>/ เดือน</small></div>
         <ul class="dim">
           <li>ทุกอย่างใน Pro</li>
           <li>ทริปกลุ่มใหญ่และทริปบริษัท</li>
@@ -274,7 +275,7 @@ a{color:var(--accent);text-decoration:none}
 <style>
 .formcard{max-width:640px;margin:48px auto 0;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:32px;box-shadow:0 30px 80px -40px rgba(42,140,240,.35)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media (max-width:560px){.row{grid-template-columns:1fr}.formcard{padding:22px}}
+@media (max-width:560px){.row{grid-template-columns:1fr;gap:0}.formcard{padding:22px}}
 .field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
 .field label{font-size:14px;font-weight:600}
 .field input,.field select,.field textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg-soft);border:1px solid var(--line);border-radius:14px;padding:12px 14px;outline:none;width:100%}
@@ -340,7 +341,7 @@ a{color:var(--accent);text-decoration:none}
         <div class="field"><label for="people">ไปกี่คน</label>
           <select id="people" name="people"><option>เที่ยวคนเดียว</option><option selected>2 คน</option><option>3–4 คน</option><option>5–8 คน</option><option>มากกว่า 8 คน</option></select></div>
         <div class="field"><label for="who">ไปกับใคร</label>
-          <select id="who" name="who"><option>คนเดียว</option><option>คู่รัก</option><option>เพื่อน</option><option>ครอบครัว</option><option>ครอบครัวมีเด็กเล็ก</option><option>ทีมงาน / บริษัท</option></select></div>
+          <select id="who" name="who"><option>คนเดียว</option><option selected>คู่รัก</option><option>เพื่อน</option><option>ครอบครัว</option><option>ครอบครัวมีเด็กเล็ก</option><option>ทีมงาน / บริษัท</option></select></div>
       </div>
       <div class="row">
         <div class="field"><label for="budget">งบต่อคน (ไม่รวมตั๋วเครื่องบิน)</label>
@@ -499,6 +500,11 @@ footer{border-top:1px solid var(--line);padding:40px 0 44px;font-size:13px;color
   var nav=(navigator.language||"th").toLowerCase();
   set(q||st||(nav.indexOf("th")===0?"th":"en"),false);
 })();
+</script>
+<script>
+(function(){var p=document.getElementById("people"),w=document.getElementById("who");if(!p||!w)return;
+w.addEventListener("change",function(){if(w.value==="คนเดียว")p.value="เที่ยวคนเดียว";else if(p.value==="เที่ยวคนเดียว")p.value="2 คน";});
+p.addEventListener("change",function(){if(p.value==="เที่ยวคนเดียว")w.value="คนเดียว";else if(w.value==="คนเดียว")w.value=p.value==="2 คน"?"คู่รัก":"เพื่อน";});})();
 </script>
 </body>
 </html>

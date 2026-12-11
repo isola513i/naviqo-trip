@@ -9,6 +9,7 @@
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script src="/assets/track.js"></script>
 <meta name="description" content="บอกที่เที่ยว จำนวนวัน และงบ แล้วรับแพลนเที่ยวรายวันที่ลงตัวฟรี ส่งถึงอีเมลคุณ">
 <link rel="canonical" href="https://www.naviqotrip.com/">
 <meta property="og:type" content="website">
@@ -153,7 +154,7 @@ a{color:var(--accent);text-decoration:none}
         <a href="#faq">คำถาม</a>
       </div>
       <button type="button" class="lang" aria-label="Switch to English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="lang-code">TH</span></button>
-      <a class="nav-cta" href="#start">เริ่มฟรี <span aria-hidden="true">→</span></a>
+      <a class="nav-cta" href="#start" data-track="free_cta_clicked">เริ่มฟรี <span aria-hidden="true">→</span></a>
     </div>
   </nav>
   <script>(function(){var n=document.getElementById("nav");function f(){n.classList.toggle("scrolled",window.scrollY>24);}addEventListener("scroll",f,{passive:true});f();})();</script>
@@ -378,12 +379,19 @@ a{color:var(--accent);text-decoration:none}
   function sel(t,focus){
     tabs.forEach(function(x){ var on=x===t; x.setAttribute('aria-selected',on?'true':'false'); x.tabIndex=on?0:-1; document.getElementById(x.getAttribute('aria-controls')).hidden=!on; });
     if(focus) t.focus();
-    if(window.nqTrack) nqTrack('sample_trip_view',{tier:t.id.replace('tab-','')});
+    if(window.nqTrack) nqTrack('sample_trip_view',{tier:t.id.replace('tab-',''),once:true});
   }
   tabs.forEach(function(t,i){
     t.addEventListener('click',function(){ sel(t); });
     t.addEventListener('keydown',function(e){ var k=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0; if(k){ e.preventDefault(); sel(tabs[(i+k+tabs.length)%tabs.length],true); } });
   });
+  // Count the tab that is open when the samples first come into view, not only tab clicks.
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){ if(es[0].isIntersecting){ io.disconnect();
+      var on=tabs.filter(function(x){return x.getAttribute('aria-selected')==='true';})[0];
+      if(on&&window.nqTrack) nqTrack('sample_trip_view',{tier:on.id.replace('tab-',''),once:true}); } },{threshold:1});
+    io.observe(document.querySelector('#sample .tabs'));
+  }
 })();
 </script>
 
@@ -915,7 +923,7 @@ fieldset.step[hidden]{display:none}
         if(n === N) summary();
         if(!quiet) f.scrollIntoView({ behavior: "smooth", block: "start" });
       }
-      next.addEventListener("click", function(){ if(!ok(cur)) return; if(window.nqTrack) nqTrack("trip_step_completed", { step: cur }); go(cur + 1); });
+      next.addEventListener("click", function(){ if(!ok(cur)) return; if(window.nqTrack) nqTrack("trip_step_completed", { step: cur, once: true }); go(cur + 1); });
       back.addEventListener("click", function(){ go(cur - 1); });
       f.addEventListener("keydown", function(e){ if(e.key === "Enter" && !e.defaultPrevented && e.target.tagName === "INPUT" && cur < N){ e.preventDefault(); next.click(); } });
       document.addEventListener("nq:lang", function(){ if(cur === N) summary(); });
@@ -961,10 +969,16 @@ fieldset.step[hidden]{display:none}
         dateMode(); budgetMode(); syncCards();
         document.dispatchEvent(new Event("nq:lang"));
       }
-      document.addEventListener("DOMContentLoaded", restore);
+      var inRestore = false; // the whole page-load restore, including dateMode() after it, is not the visitor starting the form
+      document.addEventListener("DOMContentLoaded", function(){ inRestore = true; try{ restore(); } finally { inRestore = false; } });
 
+      // First real touch of the form: typing, a select, a destination card or the date picker (not a draft restore).
       var started = false;
-      f.addEventListener("input", function(){ if(!started){ started = true; if(window.nqTrack) nqTrack("trip_form_started"); } });
+      function startedOnce(){ if(started || restoring || inRestore) return; started = true; if(window.nqTrack) nqTrack("trip_form_started"); }
+      f.addEventListener("input", startedOnce);
+      f.addEventListener("change", startedOnce);
+      f.addEventListener("click", function(e){ if(e.target.closest(".dc,.chip")) startedOnce(); });
+      document.addEventListener("nq:dates", startedOnce);
       f.addEventListener("reset", function(){ setTimeout(function(){ try{ localStorage.removeItem(DRAFT); }catch(e){} $("noDate").checked = false; dateMode(); budgetMode(); syncCards(); go(1, true); }, 0); });
 
       document.getElementById("again").addEventListener("click", function(){ document.getElementById("done").hidden=true; f.hidden=false; f.scrollIntoView({behavior:"smooth",block:"start"}); });

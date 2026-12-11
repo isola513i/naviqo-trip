@@ -149,6 +149,13 @@ tr:last-child td{border-bottom:0}
       <div class="legend" style="margin-top:8px"><span><i style="background:var(--accent-soft)"></i>ผู้เข้าชม (คน)</span><span><i style="background:var(--accent)"></i>คำขอแพลน</span></div>
     </div>
 
+    <div class="sec-title">คนหายไปตรงไหน</div>
+    <div class="grid">
+      <div class="card wide"><div class="h2row"><h2>จากหน้าแรกถึงส่งคำขอ</h2><span class="note" id="flow-since"></span></div><div class="fun" id="flow"></div></div>
+      <div class="card"><div class="h2row"><h2>ระหว่างทาง</h2></div><p class="small" style="margin:-4px 0 8px">% คือสัดส่วนของคนที่เข้าหน้าแรก</p><div class="rank" id="g-side"></div>
+        <p class="small" id="flow-prem" style="margin:14px 0 0"></p></div>
+    </div>
+
     <div class="sec-title">ลูกค้าอยากได้ทริปแบบไหน</div>
     <div class="grid">
       <div class="card wide"><div class="h2row"><h2>ปลายทาง</h2><span class="note" id="n-dest"></span></div><p class="lead" id="l-dest"></p><div class="rank" id="g-dest"></div></div>
@@ -233,13 +240,26 @@ tr:last-child td{border-bottom:0}
       return '<div class="row'+(i===0?" top1":"")+'"><div class="k" title="'+esc(k)+'">'+esc(k)+'</div><div class="c num"><b>'+pct(x[1],total,0)+'</b>'+fmt(x[1])+'</div><div class="t"><i style="width:'+(x[1]/max*100)+'%"></i></div></div>'}).join("")
       +(list.length>8?'<div class="small">และอีก '+(list.length-8)+' รายการ</div>':"");
   }
-  function funnel(v,r,s){
-    var steps=[["เข้าเว็บ","ผู้เข้าชมไม่ซ้ำ",v],["ขอแพลน","กรอกฟอร์มส่งมา",r],["ได้รับแพลน","ส่งอีเมลสำเร็จ",s]],max=Math.max(v,r,s,1),h="";
+  function drawFunnel(el,steps){
+    var max=Math.max.apply(null,steps.map(function(x){return x[2]}).concat(1)),h="",fade=.5/Math.max(steps.length-1,1);
     steps.forEach(function(x,i){
       if(i) h+='<div class="fdrop">↓ ไปต่อ <b>'+pct(x[2],steps[i-1][2])+'</b> ของขั้นก่อนหน้า</div>';
-      h+='<div class="fstep"><div class="n">'+x[0]+'<small>'+x[1]+'</small></div><div class="fbar"><i style="width:'+(x[2]/max*100)+'%;opacity:'+(1-i*.18)+'"></i></div><div class="v num">'+fmt(x[2])+'</div></div>';
+      h+='<div class="fstep"><div class="n">'+x[0]+'<small>'+x[1]+'</small></div><div class="fbar"><i style="width:'+(x[2]/max*100)+'%;opacity:'+(1-i*fade)+'"></i></div><div class="v num">'+fmt(x[2])+'</div></div>';
     });
-    $("funnel").innerHTML=h;
+    $(el).innerHTML=h;
+  }
+  function funnel(v,r,s){drawFunnel("funnel",[["เข้าเว็บ","ผู้เข้าชมไม่ซ้ำ",v],["ขอแพลน","กรอกฟอร์มส่งมา",r],["ได้รับแพลน","ส่งอีเมลสำเร็จ",s]]);}
+  // Funnel events (trip_events): where visitors stop on the way to a plan request.
+  function flow(F){
+    F=F||{};
+    if(!F.since){$("flow").innerHTML=$("g-side").innerHTML='<div class="empty">ยังไม่มีข้อมูล จะเริ่มนับเมื่อมีคนใช้เว็บหลังอัปเดตนี้</div>';$("flow-since").textContent="";$("flow-prem").textContent="";return}
+    $("flow-since").textContent="นับตั้งแต่ "+new Date(F.since).toLocaleDateString("th-TH",{timeZone:"Asia/Bangkok",day:"numeric",month:"short",year:"numeric"});
+    drawFunnel("flow",[["เข้าหน้าแรก","ผู้เข้าชมไม่ซ้ำ",F.home||0],["เริ่มกรอกฟอร์ม","แตะฟอร์มครั้งแรก",F.started||0],["ผ่านขั้น 1","จุดหมายและวันที่",F.step1||0],
+      ["ผ่านขั้น 2","ไปกับใคร",F.step2||0],["ผ่านขั้น 3","สไตล์และงบ",F.step3||0],["ส่งคำขอ","ใส่อีเมลแล้วกดส่ง",F.submitted||0]]);
+    var T=F.sampleTiers||{};
+    ranked("g-side",[["ดูตัวอย่างแพลน",F.sample||0],["เปิดตัวอย่าง Plus",T.plus||0],["เปิดตัวอย่าง Pro",T.pro||0],["กดปุ่มเริ่มฟรี",F.cta||0]]
+      .sort(function(a,b){return b[1]-a[1]}),F.home||0);
+    $("flow-prem").innerHTML='หน้า Plus / Pro: เข้า <b class="num">'+fmt(F.premium||0)+'</b> คน · ลงชื่อรอ <b class="num">'+fmt(F.waitlist||0)+'</b> คน ('+pct(F.waitlist||0,F.premium||0)+')';
   }
   function chart(){
     var d=daysBack(RANGE),svg=$("chart"),W=svg.clientWidth||700,H=230,L=34,B=24,T=10,R=4,iw=W-L-R,ih=H-T-B;
@@ -318,7 +338,7 @@ tr:last-child td{border-bottom:0}
     $("h-conv").textContent=pct(t.requests,t.visitors);
     $("h-say").innerHTML=t.visitors?('ทุก 100 คนที่เข้าเว็บ มีประมาณ <b>'+(t.requests/t.visitors*100).toFixed(t.requests/t.visitors<.1?1:0)+' คน</b> กรอกฟอร์มขอแพลน'):"ยังไม่มีผู้เข้าชม";
     $("h-vis").textContent=fmt(t.visitors);$("h-req").textContent=fmt(t.requests);$("h-views").textContent=fmt(t.views);
-    funnel(t.visitors,t.requests,sent);
+    funnel(t.visitors,t.requests,sent);flow(j.flow);
     var d=daysBack(14),cur=d.slice(7),prev=d.slice(0,7);
     var v7=sum(cur,"visitors"),v7p=sum(prev,"visitors"),r7=sum(cur,"requests"),r7p=sum(prev,"requests");
     $("k-v7").textContent=fmt(v7);$("k-v7d").innerHTML=delta(v7,v7p," คน");
@@ -354,7 +374,7 @@ tr:last-child td{border-bottom:0}
   // ?demo shows made-up numbers so the layout can be checked without the password
   if(/[?&]demo\b/.test(location.search)){var S=[],t=bkk(new Date());for(var i=40;i>=0;i--){var v=Math.round(20+30*Math.random()+i%7*3);S.push({day:addDays(t,-i),visitors:v,views:v+8,requests:Math.round(v*.08*Math.random()*2)})}
     var tr=S.reduce(function(a,x){return a+x.requests},0);$("login").hidden=true;$("app").hidden=false;
-    render({totals:{visitors:1240,views:1630,requests:tr},series:S,destinations:[["เชียงใหม่",31],["ภูเก็ต",18],["โตเกียว",14],["กระบี่",9],["โซล",6]],styles:[["อาหารและคาเฟ่",29],["ธรรมชาติ ทะเล ภูเขา",22],["ชิล ๆ พักผ่อน",17]],travelWith:[["คู่รัก",34],["เพื่อน",25],["ครอบครัว",12]],budgets:[["3,000–7,000 บาท",30],["7,000–15,000 บาท",28],["ต่ำกว่า 3,000 บาท",9]],lengths:[["3 วัน 2 คืน",40],["2 วัน 1 คืน",18],["4 วัน 3 คืน",12]],needs:[["มีผู้สูงอายุ",14],["แพ้กุ้ง / อาหารทะเล",9],["ไม่ทานเผ็ด",7]],langs:[["th",70],["en",8]],statuses:[["sent",74],["failed",3],["skipped",1]],sources:[["direct",900],["instagram",420],["tiktok",210],["facebook",100]],recent:[]});
+    render({flow:{since:"2026-12-12T00:00:00Z",home:820,sample:390,sampleTiers:{free:380,plus:120,pro:150},cta:260,started:210,step1:160,step2:140,step3:118,submitted:96,premium:140,waitlist:31},totals:{visitors:1240,views:1630,requests:tr},series:S,destinations:[["เชียงใหม่",31],["ภูเก็ต",18],["โตเกียว",14],["กระบี่",9],["โซล",6]],styles:[["อาหารและคาเฟ่",29],["ธรรมชาติ ทะเล ภูเขา",22],["ชิล ๆ พักผ่อน",17]],travelWith:[["คู่รัก",34],["เพื่อน",25],["ครอบครัว",12]],budgets:[["3,000–7,000 บาท",30],["7,000–15,000 บาท",28],["ต่ำกว่า 3,000 บาท",9]],lengths:[["3 วัน 2 คืน",40],["2 วัน 1 คืน",18],["4 วัน 3 คืน",12]],needs:[["มีผู้สูงอายุ",14],["แพ้กุ้ง / อาหารทะเล",9],["ไม่ทานเผ็ด",7]],langs:[["th",70],["en",8]],statuses:[["sent",74],["failed",3],["skipped",1]],sources:[["direct",900],["instagram",420],["tiktok",210],["facebook",100]],recent:[]});
     premium({waitlist:{total:83,plus:31,pro:52,emails:79},totals:{visitors:1240,premium:46,premiumEmails:44,plus:17,pro:29},premium:{themes:[["web-sky",14],["pdf-minimal",9],["web-night",8],["pdf-ocean",6],["web-pastel",7],["pdf-vintage",2]],destinations:[["โตเกียว",12],["เชียงใหม่",9],["โซล",7]],recent:[{created_at:new Date().toISOString(),name:"ตัวอย่าง",email:"demo@example.com",tier:"pro",theme:"web-sky",destination:"โตเกียว",start_date:"2027-03-02",end_date:"2027-03-06",people:"2",travel_with:"คู่รัก",answers:{budget:"15,000–30,000 บาท",pace:"สบาย ๆ",style:["อาหารและคาเฟ่"],details:"อยากไปร้านราเมงดัง"}}]}});
     $("upd").textContent="ข้อมูลตัวอย่าง ไม่ใช่ของจริง";return}
   if(pw()) load(); else $("login").hidden=false;

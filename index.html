@@ -1005,6 +1005,7 @@ fieldset.step[hidden]{display:none}
           needs: (chipsOn(".chips.needs").join(", ") || null), details: v("detail") || null,
           arrive_time: v("arrive") || null, depart_time: v("depart") || null, must_visit: v("must") || null,
           lang: window.NQ_LANG || "th" };
+        var sr = window.nqSrc ? nqSrc() : {}; for(var sk in sr) row[sk] = sr[sk];
         fetch(URL_, { method:"POST", headers:{ "apikey":KEY, "Authorization":"Bearer "+KEY,
           "Content-Type":"application/json", "Prefer":"return=minimal" }, body: JSON.stringify(row) })
         .then(function(r){
@@ -1101,13 +1102,19 @@ p.addEventListener("change",function(){if(p.value==="เที่ยวคนเ
 </script>
 <script>
 (function(){try{
+  var u=new URLSearchParams(location.search),K=["utm_source","utm_medium","utm_campaign","utm_content"],T={};
+  K.forEach(function(k){var x=(u.get(k)||"").trim().slice(0,100);if(x)T[k]=x;});
+  var ref=(document.referrer||"").slice(0,300),ext=!!ref&&!/^https?:\/\/([a-z0-9-]+\.)*(naviqotrip\.com|vercel\.app)(\/|$)/i.test(ref);
+  // Remember the last campaign or outside link for 30 days, so a request sent later is credited to it.
+  try{if(T.utm_source||ext){var o={at:Date.now()};K.forEach(function(k){if(T[k])o[k]=T[k];});if(ext)o.referrer=ref;localStorage.setItem("nq_src",JSON.stringify(o));}}catch(e){}
+  window.nqSrc=function(){try{var o=JSON.parse(localStorage.getItem("nq_src")||"null"),r={};if(!o||Date.now()-(+o.at||0)>2592e6)return r;
+    K.concat("referrer").forEach(function(k){if(o[k])r[k]=String(o[k]).slice(0,k==="referrer"?300:100);});return r;}catch(e){return {};}};
   if(navigator.webdriver) return;
   try{ if(localStorage.getItem("nq_owner")) return; }catch(e){}
   var v=localStorage.getItem("nq_vid"); if(!v){v=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem("nq_vid",v);}
-  var u=new URLSearchParams(location.search);
   fetch("https://ehuqjvohwwcqedljaywf.supabase.co/rest/v1/trip_page_views",{method:"POST",keepalive:true,
     headers:{"apikey":"sb_publishable_C03oJlNPK4bU4DDEuLog3A_NJQ5kO1J","Authorization":"Bearer sb_publishable_C03oJlNPK4bU4DDEuLog3A_NJQ5kO1J","Content-Type":"application/json","Prefer":"return=minimal"},
-    body:JSON.stringify({lang:window.NQ_LANG||"th",path:location.pathname.slice(0,200),referrer:(document.referrer||"").slice(0,300)||null,utm_source:(u.get("utm_source")||"").slice(0,100)||null,visitor:v.slice(0,40)})}).catch(function(){});
+    body:JSON.stringify({lang:window.NQ_LANG||"th",path:location.pathname.slice(0,200),referrer:ref||null,utm_source:T.utm_source||null,utm_medium:T.utm_medium||null,utm_campaign:T.utm_campaign||null,utm_content:T.utm_content||null,visitor:v.slice(0,40)})}).catch(function(){});
 }catch(e){}})();
 </script>
 <script>

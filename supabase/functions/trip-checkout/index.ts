@@ -70,6 +70,8 @@ Deno.serve(async (req) => {
     tier, theme: THEMES.includes(b.theme) ? b.theme : null, name, email, destination,
     start_date: date(b.start_date), end_date: date(b.end_date), people: str(b.people, 60), travel_with: str(b.travel_with, 60),
     lang, answers, status: "checkout",
+    utm_source: str(b.utm_source, 100) || null, utm_medium: str(b.utm_medium, 100) || null,
+    utm_campaign: str(b.utm_campaign, 100) || null, utm_content: str(b.utm_content, 100) || null, referrer: str(b.referrer, 300) || null,
   }).select("id").single();
   if (e1 || !pr) {
     const limited = /rate limit/.test(e1?.message ?? "");

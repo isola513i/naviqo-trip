@@ -646,6 +646,7 @@ a.back.lnk{border:0;background:none;color:var(--accent)}
           needs:picked("needMs"),details:v("detail"),days:nqTripLen(true)};
         var row={tier:tier(),theme:radio("theme"),name:v("name").slice(0,120),email:email.slice(0,200),destination:nqDest().slice(0,200),
           start_date:v("start")||null,end_date:v("end")||null,people:v("people"),travel_with:v("who"),lang:window.NQ_LANG==="en"?"en":"th",answers:ans};
+        var sr=window.nqSrc?nqSrc():{};for(var sk in sr)row[sk]=sr[sk];
         send.disabled=true;send.textContent=nqT("กำลังส่ง...");msg.textContent="";
         if(PAY.enabled){
           fetch(CO,{method:"POST",headers:{"apikey":KEY,"Authorization":"Bearer "+KEY,"Content-Type":"application/json"},body:JSON.stringify(row)})
@@ -783,13 +784,19 @@ p.addEventListener("change",function(){if(p.value==="เที่ยวคนเ
 </script>
 <script>
 (function(){try{
+  var u=new URLSearchParams(location.search),K=["utm_source","utm_medium","utm_campaign","utm_content"],T={};
+  K.forEach(function(k){var x=(u.get(k)||"").trim().slice(0,100);if(x)T[k]=x;});
+  var ref=(document.referrer||"").slice(0,300),ext=!!ref&&!/^https?:\/\/([a-z0-9-]+\.)*(naviqotrip\.com|vercel\.app)(\/|$)/i.test(ref);
+  // Remember the last campaign or outside link for 30 days, so a request sent later is credited to it.
+  try{if(T.utm_source||ext){var o={at:Date.now()};K.forEach(function(k){if(T[k])o[k]=T[k];});if(ext)o.referrer=ref;localStorage.setItem("nq_src",JSON.stringify(o));}}catch(e){}
+  window.nqSrc=function(){try{var o=JSON.parse(localStorage.getItem("nq_src")||"null"),r={};if(!o||Date.now()-(+o.at||0)>2592e6)return r;
+    K.concat("referrer").forEach(function(k){if(o[k])r[k]=String(o[k]).slice(0,k==="referrer"?300:100);});return r;}catch(e){return {};}};
   if(navigator.webdriver) return;
   try{ if(localStorage.getItem("nq_owner")) return; }catch(e){}
   var v=localStorage.getItem("nq_vid"); if(!v){v=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem("nq_vid",v);}
-  var u=new URLSearchParams(location.search);
   fetch("https://ehuqjvohwwcqedljaywf.supabase.co/rest/v1/trip_page_views",{method:"POST",keepalive:true,
     headers:{"apikey":"sb_publishable_C03oJlNPK4bU4DDEuLog3A_NJQ5kO1J","Authorization":"Bearer sb_publishable_C03oJlNPK4bU4DDEuLog3A_NJQ5kO1J","Content-Type":"application/json","Prefer":"return=minimal"},
-    body:JSON.stringify({lang:window.NQ_LANG||"th",path:location.pathname.slice(0,200),referrer:(document.referrer||"").slice(0,300)||null,utm_source:(u.get("utm_source")||"").slice(0,100)||null,visitor:v.slice(0,40)})}).catch(function(){});
+    body:JSON.stringify({lang:window.NQ_LANG||"th",path:location.pathname.slice(0,200),referrer:ref||null,utm_source:T.utm_source||null,utm_medium:T.utm_medium||null,utm_campaign:T.utm_campaign||null,utm_content:T.utm_content||null,visitor:v.slice(0,40)})}).catch(function(){});
 }catch(e){}})();
 </script>
 <script>(function(){var r=document.documentElement,b=document.querySelectorAll(".thm");function lab(){var d=r.getAttribute("data-theme")==="dark",en=r.lang==="en";b.forEach(function(x){x.setAttribute("aria-label",d?(en?"Switch to light theme":"เปลี่ยนเป็นธีมสว่าง"):(en?"Switch to dark theme":"เปลี่ยนเป็นธีมมืด"));x.title=x.getAttribute("aria-label")})}b.forEach(function(x){x.addEventListener("click",function(){var t=r.getAttribute("data-theme")==="dark"?"light":"dark";r.setAttribute("data-theme",t);try{localStorage.setItem("nq_theme",t)}catch(e){}lab()})});lab();document.addEventListener("nq:lang",lab);new MutationObserver(lab).observe(r,{attributes:true,attributeFilter:["lang"]})})()</script></body>

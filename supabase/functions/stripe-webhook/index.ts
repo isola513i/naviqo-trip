@@ -50,7 +50,10 @@ Deno.serve(async (req) => {
       const { data: rows } = await db.from("trip_orders").select("id,amount_thb,premium_request_id")
         .eq("stripe_checkout_session_id", o.id).eq("status", "pending");
       for (const row of rows ?? []) {
-        if (o.currency !== "thb" || o.amount_total !== row.amount_thb * 100) {
+        const cc = o.currency_conversion;
+        const cur = cc?.source_currency ?? o.currency;
+        const amt = cc?.amount_total ?? o.amount_total;
+        if (cur !== "thb" || amt !== row.amount_thb * 100) {
           console.error("stripe-webhook amount mismatch", row.id);
           continue;
         }

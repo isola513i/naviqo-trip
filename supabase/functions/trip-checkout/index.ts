@@ -90,6 +90,7 @@ Deno.serve(async (req) => {
       "line_items[0][price_data][product_data][name]": lang === "en" ? price.en : price.th,
       "payment_method_types[0]": "card",
       "payment_method_types[1]": "promptpay",
+      "adaptive_pricing[enabled]": "false",
       customer_email: email,
       client_reference_id: order.id,
       "metadata[order_id]": order.id,

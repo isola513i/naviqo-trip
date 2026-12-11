@@ -148,6 +148,7 @@ tr:last-child td{border-bottom:0}
     <div class="grid">
       <div class="card wide"><div class="h2row"><h2>ปลายทาง</h2><span class="note" id="n-dest"></span></div><p class="lead" id="l-dest"></p><div class="rank" id="g-dest"></div></div>
       <div class="card"><div class="h2row"><h2>สไตล์การเที่ยว</h2></div><p class="small" style="margin:-4px 0 8px">ลูกค้าเลือกได้หลายแบบ % คือสัดส่วนคำขอที่เลือกสไตล์นั้น</p><div class="rank" id="g-style"></div></div>
+      <div class="card"><div class="h2row"><h2>อาหารและคนที่ไปด้วย</h2></div><p class="small" style="margin:-4px 0 8px">% คือสัดส่วนคำขอที่เลือกข้อนั้น</p><div class="rank" id="g-needs"></div></div>
       <div class="card"><div class="h2row"><h2>ไปกับใคร</h2></div><div class="rank" id="g-with"></div></div>
       <div class="card"><div class="h2row"><h2>งบต่อคน</h2></div><div class="rank" id="g-budget"></div></div>
       <div class="card"><div class="h2row"><h2>จำนวนวัน</h2></div><div class="rank" id="g-len"></div></div>
@@ -259,7 +260,7 @@ tr:last-child td{border-bottom:0}
     $("n-rows").textContent=list.length+" รายการ";
     $("empty").hidden=!!list.length; $("empty").textContent=ROWF==="all"?"ยังไม่มีคำขอ":"ไม่มีคำขอที่มีปัญหา";
     $("rows").innerHTML=list.map(function(r){
-      var info=[r.days,r.people,r.travel_with,r.budget,r.style].filter(Boolean).map(esc).join(" · ")+(r.details?'<div class="small">'+esc(r.details)+'</div>':"");
+      var info=[r.days,r.people,r.travel_with,r.budget,r.style,r.needs].filter(Boolean).map(esc).join(" · ")+(r.details?'<div class="small">'+esc(r.details)+'</div>':"");
       var st='<span class="pill '+esc(r.status)+'">'+esc(ST[r.status]||r.status)+'</span>'+(r.error?'<div class="small" style="max-width:220px">'+esc(r.error)+'</div>':"")+
         ((r.status==="failed"||r.status==="skipped")?'<div><button class="btn" data-retry="'+esc(r.id)+'" style="margin-top:6px;padding:4px 10px;font-size:12px">ส่งใหม่</button></div>':"");
       return '<tr><td style="white-space:nowrap">'+when(r.created_at)+'</td><td>'+esc(r.name)+'<div class="small">'+esc(r.email)+'</div></td><td>'+esc(r.destination)+
@@ -280,7 +281,7 @@ tr:last-child td{border-bottom:0}
     $("k-ok").textContent=pct(sent,t.requests,0);$("k-okd").textContent="ส่งแล้ว "+fmt(sent)+" จาก "+fmt(t.requests)+" คำขอ";
     chart();
     var R=t.requests;
-    ranked("g-dest",j.destinations,R);ranked("g-style",j.styles,R);ranked("g-with",j.travelWith,R);ranked("g-budget",j.budgets,R);ranked("g-len",j.lengths,R);
+    ranked("g-dest",j.destinations,R);ranked("g-style",j.styles,R);ranked("g-with",j.travelWith,R);ranked("g-budget",j.budgets,R);ranked("g-len",j.lengths,R);ranked("g-needs",j.needs,R);
     ranked("g-src",j.sources,t.views);ranked("g-lang",j.langs,R,LG);
     $("n-dest").textContent=(j.destinations||[]).length+" ปลายทาง";
     var tp=(j.destinations||[])[0],ts=(j.styles||[])[0];
@@ -305,7 +306,7 @@ tr:last-child td{border-bottom:0}
   // ?demo shows made-up numbers so the layout can be checked without the password
   if(/[?&]demo\b/.test(location.search)){var S=[],t=bkk(new Date());for(var i=40;i>=0;i--){var v=Math.round(20+30*Math.random()+i%7*3);S.push({day:addDays(t,-i),visitors:v,views:v+8,requests:Math.round(v*.08*Math.random()*2)})}
     var tr=S.reduce(function(a,x){return a+x.requests},0);$("login").hidden=true;$("app").hidden=false;
-    render({totals:{visitors:1240,views:1630,requests:tr},series:S,destinations:[["เชียงใหม่",31],["ภูเก็ต",18],["โตเกียว",14],["กระบี่",9],["โซล",6]],styles:[["อาหารและคาเฟ่",29],["ธรรมชาติ ทะเล ภูเขา",22],["ชิล ๆ พักผ่อน",17]],travelWith:[["คู่รัก",34],["เพื่อน",25],["ครอบครัว",12]],budgets:[["3,000–7,000 บาท",30],["7,000–15,000 บาท",28],["ต่ำกว่า 3,000 บาท",9]],lengths:[["3 วัน 2 คืน",40],["2 วัน 1 คืน",18],["4 วัน 3 คืน",12]],langs:[["th",70],["en",8]],statuses:[["sent",74],["failed",3],["skipped",1]],sources:[["direct",900],["instagram",420],["tiktok",210],["facebook",100]],recent:[]});
+    render({totals:{visitors:1240,views:1630,requests:tr},series:S,destinations:[["เชียงใหม่",31],["ภูเก็ต",18],["โตเกียว",14],["กระบี่",9],["โซล",6]],styles:[["อาหารและคาเฟ่",29],["ธรรมชาติ ทะเล ภูเขา",22],["ชิล ๆ พักผ่อน",17]],travelWith:[["คู่รัก",34],["เพื่อน",25],["ครอบครัว",12]],budgets:[["3,000–7,000 บาท",30],["7,000–15,000 บาท",28],["ต่ำกว่า 3,000 บาท",9]],lengths:[["3 วัน 2 คืน",40],["2 วัน 1 คืน",18],["4 วัน 3 คืน",12]],needs:[["มีผู้สูงอายุ",14],["แพ้กุ้ง / อาหารทะเล",9],["ไม่ทานเผ็ด",7]],langs:[["th",70],["en",8]],statuses:[["sent",74],["failed",3],["skipped",1]],sources:[["direct",900],["instagram",420],["tiktok",210],["facebook",100]],recent:[]});
     $("upd").textContent="ข้อมูลตัวอย่าง ไม่ใช่ของจริง";return}
   if(pw()) load(); else $("login").hidden=false;
 })();

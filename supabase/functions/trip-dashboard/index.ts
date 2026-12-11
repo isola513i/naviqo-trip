@@ -49,7 +49,7 @@ Deno.serve(async (req) => {
 
   const since = new Date(Date.now() - 90 * 86400000).toISOString();
   const [{ data: reqs }, { data: views }] = await Promise.all([
-    db.from("trip_plan_requests").select("id,created_at,name,email,destination,start_date,days,people,travel_with,budget,style,stay,transport,details,status,error,sent_at,lang")
+    db.from("trip_plan_requests").select("id,created_at,name,email,destination,start_date,days,people,travel_with,budget,style,needs,end_date,stay,transport,details,status,error,sent_at,lang")
       .gte("created_at", since).order("created_at", { ascending: false }).limit(5000),
     db.from("trip_page_views").select("created_at,lang,referrer,utm_source,visitor").gte("created_at", since).limit(50000),
   ]);
@@ -58,10 +58,11 @@ Deno.serve(async (req) => {
   const day = (d: string) => (byDay[d] ??= { req: 0, views: 0, visitors: new Set() });
   const dest: Record<string, number> = {}, style: Record<string, number> = {}, withWho: Record<string, number> = {},
     budget: Record<string, number> = {}, lang: Record<string, number> = {}, status: Record<string, number> = {},
-    days: Record<string, number> = {}, source: Record<string, number> = {};
+    days: Record<string, number> = {}, needs: Record<string, number> = {}, source: Record<string, number> = {};
   for (const r of R) {
     day(bkkDay(r.created_at)).req++;
     bump(dest, String(r.destination).trim().toLowerCase()); for (const st of String(r.style ?? "").split(",").map((x) => x.trim()).filter(Boolean)) bump(style, st); bump(withWho, r.travel_with);
+    for (const nd of String(r.needs ?? "").split(",").map((x) => x.trim()).filter(Boolean)) bump(needs, nd);
     bump(budget, r.budget); bump(lang, r.lang); bump(status, r.status); bump(days, r.days);
   }
   const visitors = new Set<string>();
@@ -77,7 +78,7 @@ Deno.serve(async (req) => {
     totals: { requests: R.length, views: V.length, visitors: visitors.size,
       emails: new Set(R.map((r) => String(r.email).toLowerCase())).size },
     series, destinations: top(dest, 12), styles: top(style), travelWith: top(withWho), budgets: top(budget),
-    lengths: top(days), langs: top(lang), statuses: top(status), sources: top(source, 8),
+    lengths: top(days), needs: top(needs, 12), langs: top(lang), statuses: top(status), sources: top(source, 8),
     recent: R.slice(0, 100),
   }), { headers: h });
 });

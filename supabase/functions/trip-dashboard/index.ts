@@ -71,32 +71,16 @@ Deno.serve(async (req) => {
   }
 
   const since = new Date(Date.now() - 90 * 86400000).toISOString();
-  const [{ data: reqs }, { data: views }, { data: prem }, { data: wait }, { data: evs }] = await Promise.all([
+  const [{ data: reqs }, { data: views }, { data: prem }, { data: wait }, { data: flow }] = await Promise.all([
     db.from("trip_plan_requests").select("id,created_at,name,email,destination,start_date,days,people,travel_with,budget,style,needs,end_date,stay,transport,details,status,error,sent_at,lang")
       .gte("created_at", since).order("created_at", { ascending: false }).limit(5000),
-    db.from("trip_page_views").select("created_at,lang,referrer,utm_source,visitor,path").gte("created_at", since).limit(50000),
+    db.from("trip_page_views").select("created_at,lang,referrer,utm_source,visitor").gte("created_at", since).limit(50000),
     db.from("trip_premium_requests").select("id,created_at,tier,theme,name,email,destination,start_date,end_date,people,travel_with,lang,answers,status")
       .gte("created_at", since).order("created_at", { ascending: false }).limit(5000),
     db.from("trip_premium_waitlist").select("created_at,email,tier,lang").order("created_at", { ascending: false }).limit(5000),
-    db.from("trip_events").select("created_at,event,visitor,step,tier").gte("created_at", since).order("created_at").limit(100000),
+    db.rpc("trip_funnel"), // counted in SQL (migration 20261212030000) so the API row cap can't truncate events
   ]);
-  const R = reqs ?? [], V = views ?? [], P = prem ?? [], W = wait ?? [], E = evs ?? [];
-  // Funnel: unique visitors per step, counted only since the first tracked event so older page views don't dilute it.
-  const fSince = E[0]?.created_at ?? null;
-  const uniq = (rows: Record<string, any>[]) => new Set(rows.map((x) => x.visitor).filter(Boolean)).size;
-  const after = fSince ? V.filter((v) => v.created_at >= fSince) : [];
-  const ev = (name: string, f: (x: Record<string, any>) => boolean = () => true) => uniq(E.filter((x) => x.event === name && f(x)));
-  const sampleTiers: Record<string, number> = {};
-  for (const t of ["free", "plus", "pro"]) sampleTiers[t] = ev("sample_trip_view", (x) => x.tier === t);
-  const flow = {
-    since: fSince,
-    home: uniq(after.filter((v) => ["/", "/index", "/index.html"].includes(v.path))),
-    sample: ev("sample_trip_view"), sampleTiers, cta: ev("free_cta_clicked"),
-    started: ev("trip_form_started"), step1: ev("trip_step_completed", (x) => x.step === 1),
-    step2: ev("trip_step_completed", (x) => x.step === 2), step3: ev("trip_step_completed", (x) => x.step === 3),
-    submitted: ev("trip_submitted"),
-    premium: uniq(after.filter((v) => ["/premium", "/premium.html"].includes(v.path))), waitlist: ev("premium_waitlist_joined"),
-  };
+  const R = reqs ?? [], V = views ?? [], P = prem ?? [], W = wait ?? [];
   const tiers: Record<string, number> = {}, themes: Record<string, number> = {}, premDest: Record<string, number> = {};
   for (const p of P) { bump(tiers, p.tier); bump(themes, p.theme); bump(premDest, String(p.destination).trim().toLowerCase()); }
   const byDay: Record<string, { req: number; views: number; visitors: Set<string> }> = {};

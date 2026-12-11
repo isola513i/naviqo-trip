@@ -4,7 +4,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
   auth: { persistSession: false },
 });
-const ORIGINS = ["https://naviqo-trip.vercel.app"];
+const ORIGINS = ["https://www.naviqotrip.com", "https://naviqotrip.com", "https://naviqo-trip.vercel.app"];
 
 function cors(req: Request) {
   const o = req.headers.get("origin") ?? "";

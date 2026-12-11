@@ -9,7 +9,7 @@ const MODELS = (Deno.env.get("AI_MODEL") ?? "")
   .split(",").map((m) => m.trim()).filter(Boolean)
   .concat(["anthropic/claude-haiku-5.5", "google/gemini-2.5-flash-lite", "google/gemini-3.1-flash-lite", "anthropic/claude-haiku-4.5"])
   .filter((m, i, a) => a.indexOf(m) === i);
-const SITE = Deno.env.get("SITE_URL") ?? "https://naviqo-trip.vercel.app";
+const SITE = Deno.env.get("SITE_URL") ?? "https://www.naviqotrip.com";
 
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
   auth: { persistSession: false },

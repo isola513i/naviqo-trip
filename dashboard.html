@@ -154,6 +154,23 @@ tr:last-child td{border-bottom:0}
       <div class="card"><div class="h2row"><h2>จำนวนวัน</h2></div><div class="rank" id="g-len"></div></div>
     </div>
 
+    <div class="sec-title">คนที่จองแพ็กเกจจ่ายเงิน (Plus / Pro)</div>
+    <div class="kpis">
+      <div class="card kpi"><div class="l">จองล่วงหน้าทั้งหมด</div><div class="v num" id="p-all">–</div><div class="d" id="p-alld"></div></div>
+      <div class="card kpi"><div class="l">Plus ฿99 (PDF)</div><div class="v num" id="p-plus">–</div><div class="d" id="p-plusd"></div></div>
+      <div class="card kpi"><div class="l">Pro ฿129 (เว็บส่วนตัว)</div><div class="v num" id="p-pro">–</div><div class="d" id="p-prod"></div></div>
+      <div class="card kpi"><div class="l">ผู้เข้าชมที่ยอมจ่าย</div><div class="v num" id="p-rate">–</div><div class="d">จองล่วงหน้า ÷ ผู้เข้าชม</div></div>
+    </div>
+    <div class="grid">
+      <div class="card"><div class="h2row"><h2>ธีมที่เลือก</h2></div><div class="rank" id="g-theme"></div></div>
+      <div class="card"><div class="h2row"><h2>ปลายทางของคนที่จอง</h2></div><div class="rank" id="g-pdest"></div></div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <div class="h2row"><h2>การจองล่วงหน้าล่าสุด</h2><span class="note" id="n-prows"></span></div>
+      <div class="scroll"><table><thead><tr><th>เวลา</th><th>ชื่อ / อีเมล</th><th>แพ็กเกจ / ธีม</th><th>ปลายทาง</th><th>รายละเอียด</th></tr></thead><tbody id="prows"></tbody></table></div>
+      <p class="small" id="pempty" hidden>ยังไม่มีคนจองล่วงหน้า</p>
+    </div>
+
     <div class="sec-title">ช่องทางและการส่งแพลน</div>
     <div class="grid">
       <div class="card"><div class="h2row"><h2>มาจากไหน</h2><span class="note">นับจากการเปิดหน้าเว็บ</span></div><div class="rank" id="g-src"></div></div>
@@ -177,15 +194,19 @@ tr:last-child td{border-bottom:0}
   var ST={new:"ใหม่",processing:"กำลังทำ",sent:"ส่งแล้ว",failed:"ส่งไม่สำเร็จ",skipped:"ข้าม"};
   var SC={sent:"var(--ok)",failed:"var(--bad)",skipped:"var(--warn)",processing:"var(--accent)",new:"var(--ink-3)"};
   var LG={th:"ไทย",en:"อังกฤษ"};
-  var DATA=null,RANGE=30,ROWF="all";
+  var DATA=null,RANGE=30,ROWF="all",LOGIN=0;
   function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
   function fmt(n){return Number(n||0).toLocaleString("th-TH")}
   function pct(a,b,d){return b?(a/b*100).toFixed(d==null?1:d)+"%":"–"}
-  function pw(){return sessionStorage.getItem("nq_dash")||""}
+  var IDLE=30*60000;
+  function pw(){var at=+sessionStorage.getItem("nq_dash_at")||0;if(at&&Date.now()-at>IDLE){sessionStorage.removeItem("nq_dash");sessionStorage.removeItem("nq_dash_at")}return sessionStorage.getItem("nq_dash")||""}
+  function touch(){if(sessionStorage.getItem("nq_dash"))sessionStorage.setItem("nq_dash_at",String(Date.now()))}
+  ["click","keydown","scroll"].forEach(function(ev){window.addEventListener(ev,touch,{passive:true})});
+  setInterval(function(){if(!$("app").hidden&&!pw()&&!/[?&]demo\b/.test(location.search))location.reload()},60000);
   function call(body){
     body.password=pw();
     return fetch(API,{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY,"Authorization":"Bearer "+KEY},body:JSON.stringify(body)})
-      .then(function(r){return r.json().then(function(j){if(!r.ok) throw new Error(j.error||("HTTP "+r.status)); return j;})});
+      .then(function(r){return r.json().then(function(j){if(!r.ok) throw new Error(j.error||("HTTP "+r.status)); touch(); return j;})});
   }
   function bkk(d){return d.toLocaleDateString("en-CA",{timeZone:"Asia/Bangkok"})}
   function addDays(k,n){var d=new Date(k+"T00:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
@@ -266,6 +287,23 @@ tr:last-child td{border-bottom:0}
       return '<tr><td style="white-space:nowrap">'+when(r.created_at)+'</td><td>'+esc(r.name)+'<div class="small">'+esc(r.email)+'</div></td><td>'+esc(r.destination)+
         '<div class="small">'+(r.start_date?esc(r.start_date)+" · ":"")+esc(LG[r.lang]||r.lang)+'</div></td><td>'+info+'</td><td>'+st+'</td></tr>'}).join("");
   }
+  var TH={"pdf-minimal":"PDF มินิมอล","pdf-ocean":"PDF ทะเลฟ้า","pdf-vintage":"PDF วินเทจ","web-sky":"เว็บ ฟ้าใส","web-night":"เว็บ กลางคืน","web-pastel":"เว็บ พาสเทล",plus:"Plus",pro:"Pro"};
+  function premium(j){
+    var t=j.totals||{},P=j.premium||{tiers:[],themes:[],destinations:[],recent:[]},n=t.premium||0;
+    $("p-all").textContent=fmt(n);$("p-alld").textContent=fmt(t.premiumEmails||0)+" อีเมลไม่ซ้ำ";
+    $("p-plus").textContent=fmt(t.plus);$("p-plusd").textContent=pct(t.plus,n,0)+" ของคนที่จอง";
+    $("p-pro").textContent=fmt(t.pro);$("p-prod").textContent=pct(t.pro,n,0)+" ของคนที่จอง";
+    $("p-rate").textContent=pct(n,t.visitors);
+    ranked("g-theme",P.themes,n,TH);ranked("g-pdest",P.destinations,n);
+    var R=P.recent||[];$("n-prows").textContent=R.length?fmt(R.length)+" รายการ":"";$("pempty").hidden=!!R.length;
+    $("prows").innerHTML=R.map(function(r){var a=r.answers||{},d=[];
+      if(r.start_date)d.push(esc(r.start_date)+(r.end_date?" ถึง "+esc(r.end_date):""));
+      if(r.people)d.push(esc(r.people)+" คน");if(r.travel_with)d.push(esc(r.travel_with));
+      if(a.budget)d.push(esc(a.budget));if(a.pace)d.push(esc(a.pace));
+      if(a.style&&a.style.length)d.push(esc([].concat(a.style).join(", ")));
+      if(a.details)d.push("“"+esc(String(a.details).slice(0,160))+"”");
+      return "<tr><td>"+esc(new Date(r.created_at).toLocaleString("th-TH",{timeZone:"Asia/Bangkok",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}))+"</td><td>"+esc(r.name)+"<br><span class=\"small\">"+esc(r.email)+"</span></td><td><b>"+esc(TH[r.tier]||r.tier)+"</b><br><span class=\"small\">"+esc(TH[r.theme]||r.theme||"–")+"</span></td><td>"+esc(r.destination)+"</td><td class=\"small\">"+d.join(" · ")+"</td></tr>"}).join("");
+  }
   function render(j){
     DATA=j;
     var t=j.totals,m={};(j.statuses||[]).forEach(function(x){m[x[0]]=x[1]});var sent=m.sent||0;
@@ -286,15 +324,17 @@ tr:last-child td{border-bottom:0}
     $("n-dest").textContent=(j.destinations||[]).length+" ปลายทาง";
     var tp=(j.destinations||[])[0],ts=(j.styles||[])[0];
     $("l-dest").innerHTML=tp?('ยอดนิยมคือ <b>'+esc(tp[0])+'</b> ('+pct(tp[1],R,0)+' ของคำขอ)'+(ts?' และสไตล์ที่ถูกเลือกมากสุดคือ <b>'+esc(ts[0])+'</b>':"")):"";
-    health();rows();
+    health();rows();premium(j);
     $("upd").textContent="อัปเดต "+new Date().toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit"});
   }
   function load(){
-    return call({}).then(function(j){try{localStorage.setItem("nq_owner","1")}catch(e){}$("login").hidden=true;$("app").hidden=false;render(j)})
-      .catch(function(e){ if(/password/.test(e.message)){sessionStorage.removeItem("nq_dash");$("app").hidden=true;$("login").hidden=false;
+    var b=LOGIN?{action:"login"}:{};LOGIN=0;
+    return call(b).then(function(j){try{localStorage.setItem("nq_owner","1")}catch(e){}$("login").hidden=true;$("app").hidden=false;render(j)})
+      .catch(function(e){ if(e.message==="locked"){sessionStorage.removeItem("nq_dash");$("app").hidden=true;$("login").hidden=false;$("lerr").textContent="ใส่รหัสผิดหลายครั้ง ล็อกไว้ 15 นาที";return}
+        if(/password/.test(e.message)){sessionStorage.removeItem("nq_dash");$("app").hidden=true;$("login").hidden=false;
         $("lerr").textContent=e.message==="dashboard password not set"?"ยังไม่ได้ตั้งรหัสผ่านแดชบอร์ด":(pw()?"":"รหัสผ่านไม่ถูกต้อง")} else alert("โหลดข้อมูลไม่สำเร็จ: "+e.message)});
   }
-  $("lf").addEventListener("submit",function(e){e.preventDefault();sessionStorage.setItem("nq_dash",$("pw").value);$("lerr").textContent="กำลังตรวจสอบ...";
+  $("lf").addEventListener("submit",function(e){e.preventDefault();sessionStorage.setItem("nq_dash",$("pw").value);sessionStorage.setItem("nq_dash_at",String(Date.now()));LOGIN=1;$("lerr").textContent="กำลังตรวจสอบ...";
     load().then(function(){if(!$("app").hidden)$("lerr").textContent="";else if(!$("lerr").textContent||$("lerr").textContent==="กำลังตรวจสอบ...")$("lerr").textContent="รหัสผ่านไม่ถูกต้อง"})});
   $("ref").onclick=load;
   $("out").onclick=function(){sessionStorage.removeItem("nq_dash");location.reload()};
@@ -307,6 +347,7 @@ tr:last-child td{border-bottom:0}
   if(/[?&]demo\b/.test(location.search)){var S=[],t=bkk(new Date());for(var i=40;i>=0;i--){var v=Math.round(20+30*Math.random()+i%7*3);S.push({day:addDays(t,-i),visitors:v,views:v+8,requests:Math.round(v*.08*Math.random()*2)})}
     var tr=S.reduce(function(a,x){return a+x.requests},0);$("login").hidden=true;$("app").hidden=false;
     render({totals:{visitors:1240,views:1630,requests:tr},series:S,destinations:[["เชียงใหม่",31],["ภูเก็ต",18],["โตเกียว",14],["กระบี่",9],["โซล",6]],styles:[["อาหารและคาเฟ่",29],["ธรรมชาติ ทะเล ภูเขา",22],["ชิล ๆ พักผ่อน",17]],travelWith:[["คู่รัก",34],["เพื่อน",25],["ครอบครัว",12]],budgets:[["3,000–7,000 บาท",30],["7,000–15,000 บาท",28],["ต่ำกว่า 3,000 บาท",9]],lengths:[["3 วัน 2 คืน",40],["2 วัน 1 คืน",18],["4 วัน 3 คืน",12]],needs:[["มีผู้สูงอายุ",14],["แพ้กุ้ง / อาหารทะเล",9],["ไม่ทานเผ็ด",7]],langs:[["th",70],["en",8]],statuses:[["sent",74],["failed",3],["skipped",1]],sources:[["direct",900],["instagram",420],["tiktok",210],["facebook",100]],recent:[]});
+    premium({totals:{visitors:1240,premium:46,premiumEmails:44,plus:17,pro:29},premium:{themes:[["web-sky",14],["pdf-minimal",9],["web-night",8],["pdf-ocean",6],["web-pastel",7],["pdf-vintage",2]],destinations:[["โตเกียว",12],["เชียงใหม่",9],["โซล",7]],recent:[{created_at:new Date().toISOString(),name:"ตัวอย่าง",email:"demo@example.com",tier:"pro",theme:"web-sky",destination:"โตเกียว",start_date:"2027-03-02",end_date:"2027-03-06",people:"2",travel_with:"คู่รัก",answers:{budget:"15,000–30,000 บาท",pace:"สบาย ๆ",style:["อาหารและคาเฟ่"],details:"อยากไปร้านราเมงดัง"}}]}});
     $("upd").textContent="ข้อมูลตัวอย่าง ไม่ใช่ของจริง";return}
   if(pw()) load(); else $("login").hidden=false;
 })();

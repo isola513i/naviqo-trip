@@ -21,6 +21,11 @@ async function same(a: string, b: string) {
   return d === 0;
 }
 
+async function hash(s: string) {
+  const d = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)));
+  return Array.from(d, (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
 function bump(m: Record<string, number>, k: unknown) { const key = String(k ?? "—") || "—"; m[key] = (m[key] ?? 0) + 1; }
 function top(m: Record<string, number>, n = 10) { return Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, n); }
 function bkkDay(iso: string) { return new Date(new Date(iso).getTime() + 7 * 3600000).toISOString().slice(0, 10); }
@@ -28,13 +33,31 @@ function bkkDay(iso: string) { return new Date(new Date(iso).getTime() + 7 * 360
 Deno.serve(async (req) => {
   const h = cors(req);
   if (req.method === "OPTIONS") return new Response(null, { headers: h });
+  if (req.method !== "POST") return new Response(JSON.stringify({ error: "method" }), { status: 405, headers: h });
   const secret = Deno.env.get("DASHBOARD_PASSWORD");
   let body: Record<string, any> = {};
-  try { body = await req.json(); } catch { /* ignore */ }
-  if (!secret || !(await same(String(body.password ?? ""), secret))) {
-    await new Promise((r) => setTimeout(r, 1200));
-    return new Response(JSON.stringify({ error: secret ? "wrong password" : "dashboard password not set" }), { status: 401, headers: h });
+  const raw = await req.text();
+  if (raw.length > 4000) return new Response(JSON.stringify({ error: "too large" }), { status: 413, headers: h });
+  try { body = JSON.parse(raw); } catch { /* ignore */ }
+
+  // Brute-force lockout: 5 failed tries in 15 minutes from one address locks it for 15 minutes.
+  const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "unknown";
+  const ipHash = await hash(ip + "|naviqo-dash");
+  const window = new Date(Date.now() - 15 * 60000).toISOString();
+  const { count: fails } = await db.from("trip_dashboard_attempts").select("id", { count: "exact", head: true })
+    .eq("ip_hash", ipHash).eq("ok", false).gte("created_at", window);
+  if ((fails ?? 0) >= 5) {
+    return new Response(JSON.stringify({ error: "locked", retryAfterMin: 15 }), { status: 429, headers: { ...h, "Retry-After": "900" } });
   }
+  const pw = String(body.password ?? "").slice(0, 200);
+  if (!secret || !(await same(pw, secret))) {
+    await db.from("trip_dashboard_attempts").insert({ ip_hash: ipHash, ok: false });
+    await new Promise((r) => setTimeout(r, 1200));
+    return new Response(JSON.stringify({ error: secret ? "wrong password" : "dashboard password not set", left: Math.max(0, 4 - (fails ?? 0)) }), { status: 401, headers: h });
+  }
+  if (body.action === "login") await db.from("trip_dashboard_attempts").insert({ ip_hash: ipHash, ok: true });
+  // Keep the attempts table small.
+  if (Math.random() < 0.05) await db.from("trip_dashboard_attempts").delete().lt("created_at", new Date(Date.now() - 7 * 86400000).toISOString());
 
   if (body.action === "retry" && /^[0-9a-f-]{36}$/i.test(String(body.id ?? ""))) {
     const { data } = await db.from("trip_plan_requests").update({ status: "new", error: null })
@@ -48,12 +71,16 @@ Deno.serve(async (req) => {
   }
 
   const since = new Date(Date.now() - 90 * 86400000).toISOString();
-  const [{ data: reqs }, { data: views }] = await Promise.all([
+  const [{ data: reqs }, { data: views }, { data: prem }] = await Promise.all([
     db.from("trip_plan_requests").select("id,created_at,name,email,destination,start_date,days,people,travel_with,budget,style,needs,end_date,stay,transport,details,status,error,sent_at,lang")
       .gte("created_at", since).order("created_at", { ascending: false }).limit(5000),
     db.from("trip_page_views").select("created_at,lang,referrer,utm_source,visitor").gte("created_at", since).limit(50000),
+    db.from("trip_premium_requests").select("id,created_at,tier,theme,name,email,destination,start_date,end_date,people,travel_with,lang,answers")
+      .gte("created_at", since).order("created_at", { ascending: false }).limit(5000),
   ]);
-  const R = reqs ?? [], V = views ?? [];
+  const R = reqs ?? [], V = views ?? [], P = prem ?? [];
+  const tiers: Record<string, number> = {}, themes: Record<string, number> = {}, premDest: Record<string, number> = {};
+  for (const p of P) { bump(tiers, p.tier); bump(themes, p.theme); bump(premDest, String(p.destination).trim().toLowerCase()); }
   const byDay: Record<string, { req: number; views: number; visitors: Set<string> }> = {};
   const day = (d: string) => (byDay[d] ??= { req: 0, views: 0, visitors: new Set() });
   const dest: Record<string, number> = {}, style: Record<string, number> = {}, withWho: Record<string, number> = {},
@@ -76,7 +103,10 @@ Deno.serve(async (req) => {
     .map(([d, x]) => ({ day: d, requests: x.req, views: x.views, visitors: x.visitors.size }));
   return new Response(JSON.stringify({
     totals: { requests: R.length, views: V.length, visitors: visitors.size,
-      emails: new Set(R.map((r) => String(r.email).toLowerCase())).size },
+      emails: new Set(R.map((r) => String(r.email).toLowerCase())).size,
+      premium: P.length, plus: tiers.plus ?? 0, pro: tiers.pro ?? 0,
+      premiumEmails: new Set(P.map((p) => String(p.email).toLowerCase())).size },
+    premium: { tiers: top(tiers), themes: top(themes), destinations: top(premDest, 10), recent: P.slice(0, 100) },
     series, destinations: top(dest, 12), styles: top(style), travelWith: top(withWho), budgets: top(budget),
     lengths: top(days), needs: top(needs, 12), langs: top(lang), statuses: top(status), sources: top(source, 8),
     recent: R.slice(0, 100),

@@ -61,7 +61,7 @@ Deno.serve(async (req) => {
     days: Record<string, number> = {}, source: Record<string, number> = {};
   for (const r of R) {
     day(bkkDay(r.created_at)).req++;
-    bump(dest, String(r.destination).trim().toLowerCase()); bump(style, r.style); bump(withWho, r.travel_with);
+    bump(dest, String(r.destination).trim().toLowerCase()); for (const st of String(r.style ?? "").split(",").map((x) => x.trim()).filter(Boolean)) bump(style, st); bump(withWho, r.travel_with);
     bump(budget, r.budget); bump(lang, r.lang); bump(status, r.status); bump(days, r.days);
   }
   const visitors = new Set<string>();

@@ -79,6 +79,11 @@ a{color:var(--accent);text-decoration:none}
 .mk-bud i{display:block;height:7px;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
 .mk-tot{margin:10px 0 0;padding-top:8px;border-top:1px solid var(--line);color:var(--ink-2)}
 .mk-tot b{color:var(--ink)}
+.mk-mailhead{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.mk-mailhead b{display:block;font-size:14px}.mk-mailhead small{color:var(--ink-3);font-size:12px}
+.mk-av{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--accent-2),var(--accent))}
+.mk-tag{margin-left:auto;font-style:normal;font-size:11px;font-weight:700;color:var(--accent);background:var(--sky);padding:4px 10px;border-radius:999px}
+.mk-pad{display:flex;flex-direction:column;gap:16px;padding:18px}
 
 /* animations */
 @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
@@ -138,12 +143,13 @@ a{color:var(--accent);text-decoration:none}
     <div class="nav-in">
       <a class="brand" href="#top" aria-label="Naviqo หน้าแรก"><span class="logo word" role="img" aria-label="Naviqo"></span></a>
       <div class="nav-links">
-        <a href="#features">ฟีเจอร์</a>
-        <a href="#pricing">แพ็กเกจ</a>
-        <a href="#contact">ติดต่อ</a>
+        <a href="#how">วิธีใช้งาน</a>
+        <a href="#sample">ตัวอย่างทริป</a>
+        <a href="#pricing">ราคา</a>
+        <a href="#faq">คำถาม</a>
       </div>
       <button type="button" class="lang" aria-label="Switch to English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="lang-code">TH</span></button>
-      <a class="nav-cta" href="#start">ทดลองฟรี <span aria-hidden="true">→</span></a>
+      <a class="nav-cta" href="#start">เริ่มฟรี <span aria-hidden="true">→</span></a>
     </div>
   </nav>
   <script>(function(){var n=document.getElementById("nav");function f(){n.classList.toggle("scrolled",window.scrollY>24);}addEventListener("scroll",f,{passive:true});f();})();</script>
@@ -151,48 +157,41 @@ a{color:var(--accent);text-decoration:none}
     <div class="hero-glow"></div>
     <div class="wrap" style="position:relative;z-index:1">
       <p class="anim-1" style="margin:0 0 14px;font-size:14px;font-weight:600;color:var(--accent);letter-spacing:.02em">ใหม่ · ให้เราวางแพลนเที่ยวให้คุณฟรี</p>
-      <h1 class="anim-2" style="margin:0 auto;max-width:820px;font-size:clamp(40px,8vw,76px);line-height:1.05;letter-spacing:-.035em;font-weight:700">
-        ทริปในฝัน<br><span class="grad" style="background:linear-gradient(90deg,var(--accent),var(--accent-2),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent">วางแผนเสร็จในที่เดียว</span>
+      <h1 class="anim-2" style="margin:0 auto;max-width:820px;font-size:clamp(34px,6.4vw,64px);line-height:1.05;letter-spacing:-.035em;font-weight:700">
+        อยากเที่ยว<br><span class="grad" style="background:linear-gradient(90deg,var(--accent),var(--accent-2),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent">แต่ไม่อยากเสียเวลาวางแผน?</span>
       </h1>
       <p class="anim-3" style="margin:22px auto 0;max-width:560px;font-size:clamp(17px,2.4vw,21px);color:var(--ink-2)">
-        บอกเราว่าอยากไปไหน กี่วัน งบเท่าไหร่ Naviqo จะจัดแพลนเที่ยวที่ลงตัวส่งถึงอีเมลคุณ
+        บอกเราว่าอยากไปไหน กี่วัน งบเท่าไหร่ Naviqo จัดที่เที่ยว ร้านอาหาร การเดินทาง และงบประมาณให้เป็นวันต่อวัน ส่งถึงอีเมลคุณ
       </p>
       <div class="anim-4" style="margin-top:34px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
-        <a class="cta" href="#start" style="background:var(--accent);color:var(--accent-ink);padding:13px 26px;border-radius:999px;font-weight:600;font-size:16px">ขอแพลนเที่ยวฟรี</a>
-        <a href="#pricing" style="color:var(--accent);padding:13px 10px;font-weight:600;font-size:16px">ดูแพ็กเกจ ›</a>
+        <a class="cta" href="#start" data-track="free_cta_clicked" style="background:var(--accent);color:var(--accent-ink);padding:13px 26px;border-radius:999px;font-weight:600;font-size:16px">เริ่มวางแผนทริปฟรี →</a>
+        <a href="#sample" style="color:var(--accent);padding:13px 10px;font-weight:600;font-size:16px">ดูตัวอย่างแพลน ›</a>
       </div>
-      <div class="mk-float"><div class="mk">
-        <div class="mk-bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>Naviqo · ทริปของฉัน</span></div>
-        <div class="mk-body">
-          <aside class="mk-side">
-            <p class="mk-lbl">ทริปของฉัน</p>
-            <div class="mk-trip on"><b>เชียงใหม่</b><small>15–17 ม.ค. · 2 คน</small></div>
-            <div class="mk-trip"><b>โตเกียว</b><small>เม.ย. · 4 คน</small></div>
-            <div class="mk-trip"><b>เกาะกูด</b><small>ร่างแพลน</small></div>
-            <div class="mk-new">+ ขอแพลนใหม่</div>
-          </aside>
-          <div class="mk-main">
-            <div class="mk-hero">
-              <small>แพลนพร้อมแล้ว</small>
-              <b>เชียงใหม่ 3 วัน 2 คืน</b>
-              <div class="mk-chips"><span>ตะลุยกิน คาเฟ่</span><span>งบ ~8,500 ฿/คน</span><span>เช่ารถขับเอง</span></div>
+      <p class="anim-4" style="margin:14px 0 0;font-size:14px;color:var(--ink-3)">ไม่ต้องสมัครสมาชิก · ไม่ต้องใช้บัตรเครดิต</p>
+      <div class="mk-float"><div class="mk mk-mail">
+        <div class="mk-bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>กล่องจดหมาย</span></div>
+        <div class="mk-mailhead"><span class="mk-av" aria-hidden="true">n</span><div><b>Naviqo</b><small>แพลนเที่ยวเชียงใหม่ของคุณ</small></div><em class="mk-tag">ตัวอย่าง</em></div>
+        <div class="mk-pad">
+          <div class="mk-hero">
+            <small>อา. 17 – อ. 19 ม.ค. · 2 คน</small>
+            <b>เชียงใหม่ 3 วัน 2 คืน</b>
+            <div class="mk-chips"><span>ตะลุยกิน คาเฟ่</span><span>งบ ~8,500 ฿/คน</span><span>เช่ารถขับเอง</span></div>
+          </div>
+          <div class="mk-grid">
+            <div class="mk-card">
+              <p class="mk-lbl">วันที่ 1 · วันอาทิตย์</p>
+              <div class="mk-row"><em>09:00</em><span>วัดพระธาตุดอยสุเทพ ช่วงเช้าคนน้อย</span></div>
+              <div class="mk-row"><em>11:30</em><span>คาเฟ่วิวดอย ขาลงจากดอยสุเทพ</span></div>
+              <div class="mk-row"><em>13:00</em><span>ข้าวซอยร้านดังย่านนิมมาน</span></div>
+              <div class="mk-row"><em>19:00</em><span>ถนนคนเดินวันอาทิตย์ ประตูท่าแพ</span></div>
             </div>
-            <div class="mk-grid">
-              <div class="mk-card">
-                <p class="mk-lbl">วันที่ 1</p>
-                <div class="mk-row"><em>09:00</em><span>คาเฟ่วิวดอยสุเทพ</span></div>
-                <div class="mk-row"><em>12:30</em><span>ข้าวซอยร้านดังนิมมาน</span></div>
-                <div class="mk-row"><em>15:00</em><span>วัดพระธาตุดอยสุเทพ</span></div>
-                <div class="mk-row"><em>19:00</em><span>ถนนคนเดินวันอาทิตย์</span></div>
-              </div>
-              <div class="mk-card">
-                <p class="mk-lbl">งบต่อคน</p>
-                <div class="mk-bud"><span>ที่พัก</span><i style="width:70%"></i></div>
-                <div class="mk-bud"><span>อาหาร</span><i style="width:45%"></i></div>
-                <div class="mk-bud"><span>เดินทาง</span><i style="width:35%"></i></div>
-                <div class="mk-bud"><span>กิจกรรม</span><i style="width:25%"></i></div>
-                <p class="mk-tot">รวม <b>8,450 ฿</b></p>
-              </div>
+            <div class="mk-card">
+              <p class="mk-lbl">งบต่อคน</p>
+              <div class="mk-bud"><span>ที่พัก</span><i style="width:70%"></i></div>
+              <div class="mk-bud"><span>อาหาร</span><i style="width:45%"></i></div>
+              <div class="mk-bud"><span>เดินทาง</span><i style="width:35%"></i></div>
+              <div class="mk-bud"><span>กิจกรรม</span><i style="width:25%"></i></div>
+              <p class="mk-tot">รวม <b>8,450 ฿</b></p>
             </div>
           </div>
         </div>
@@ -201,6 +200,188 @@ a{color:var(--accent);text-decoration:none}
     </div>
   </div>
 </header>
+<style>
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:52px;counter-reset:how}
+@media (max-width:760px){.how{grid-template-columns:1fr}}
+.how-s{background:var(--bg-soft);border:1px solid var(--line);border-radius:24px;padding:28px;position:relative}
+.how-s b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:18px;margin-bottom:16px}
+.how-s h3{margin:0 0 6px;font-size:20px;letter-spacing:-.01em}
+.how-s p{margin:0;color:var(--ink-2);font-size:15px}
+.how-cta{text-align:center;margin-top:36px}
+.how-cta a{display:inline-block;background:var(--accent);color:var(--accent-ink);padding:13px 26px;border-radius:999px;font-weight:600}
+.tabs{display:flex;justify-content:center;gap:6px;margin:40px auto 0;padding:5px;border-radius:999px;background:var(--bg-soft);border:1px solid var(--line);width:max-content;max-width:100%}
+.tab{font:inherit;font-size:15px;font-weight:600;border:0;background:none;color:var(--ink-2);padding:10px 22px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
+.tab small{font-weight:500;opacity:.8;margin-left:4px}
+.tab[aria-selected=true]{background:var(--accent);color:var(--accent-ink)}
+.tab:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(42,140,240,.3)}
+.tpanel{margin-top:28px}.tpanel[hidden]{display:none}
+.tp-note{text-align:center;color:var(--ink-2);font-size:15px;max-width:620px;margin:0 auto 4px}
+.tp-note b{color:var(--ink)}
+.sample .mk,.sample .mk-row,.sample .mk-bud i{animation:none}
+.sample .mk{margin-top:20px}
+.mk-tips{margin:0;padding:0 0 0 18px;color:var(--ink-2)}.mk-tips li{margin:4px 0}
+.pdf{max-width:520px;margin:20px auto 0;background:#fff;color:#0b1b2b;border-radius:10px;box-shadow:0 30px 80px -30px rgba(11,27,43,.45),0 0 0 1px rgba(11,27,43,.06);padding:34px 36px;font-size:13px;line-height:1.55}
+.pdf-cover{border-bottom:2px solid #0b1b2b;padding-bottom:16px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.pdf-cover small{display:block;letter-spacing:.14em;font-size:10px;font-weight:700;color:#4a5d70}
+.pdf-cover b{display:block;font-size:26px;letter-spacing:-.02em;line-height:1.15}
+.pdf-cover span{font-size:11px;color:#4a5d70;text-align:right}
+.pdf h4{margin:14px 0 6px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#2a8cf0}
+.pdf p{margin:0;color:#33445c}
+.pdf-row{display:flex;gap:10px;padding:5px 0;border-top:1px solid #e6eef8}
+.pdf-row em{font-style:normal;font-weight:700;min-width:40px}
+.pdf-foot{margin-top:18px;padding-top:10px;border-top:1px solid #e6eef8;font-size:10px;color:#7c8ea1;display:flex;justify-content:space-between}
+.tab{white-space:nowrap}
+.tp-soon{display:inline-block;margin-left:6px;font-size:12px;font-weight:700;color:var(--soon);background:var(--sky);padding:2px 9px;border-radius:999px;vertical-align:2px}
+@media (max-width:560px){.pdf{padding:24px 20px}.tab{padding:9px 18px;font-size:14px}.tab small{display:none}}
+.faq{max-width:760px;margin:44px auto 0}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font-size:17px;font-weight:600;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:24px;font-weight:400;color:var(--accent);transition:transform .2s}
+.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.faq details p{margin:0 0 20px;color:var(--ink-2);font-size:15px}
+</style>
+<section id="how" class="sec">
+  <div class="wrap">
+    <p class="eyebrow rv">วิธีใช้งาน</p>
+    <h2 class="h2 rv">ได้แพลนเที่ยวใน 3 ขั้นตอน</h2>
+    <p class="lead rv">ไม่ต้องสมัครสมาชิก ไม่ต้องใช้บัตร ใช้เวลากรอกประมาณ 2 นาที</p>
+    <div class="how">
+      <div class="how-s rv"><b>1</b><h3>บอกเราว่าอยากเที่ยวแบบไหน</h3><p>ตอบ 4 ขั้นตอนสั้น ๆ ที่ไหน ไปกับใคร สไตล์และงบ แล้วใส่อีเมลที่จะรับแพลน</p></div>
+      <div class="how-s rv"><b>2</b><h3>Naviqo จัดแพลนให้คุณ</h3><p>แพลนจัดทำโดยใช้ AI ช่วย ตามเงื่อนไขที่คุณบอก เช่น งบ แพ้อาหาร หรือมีผู้สูงอายุไปด้วย และอาจมีทีมงานตรวจทาน</p></div>
+      <div class="how-s rv"><b>3</b><h3>รับแพลนทางอีเมล</h3><p>แพลนรายวันพร้อมงบต่อคนและทิป ส่งถึงกล่องจดหมาย อยากปรับตรงไหน ตอบกลับอีเมลได้เลย</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="sample" class="sec sample" style="background:var(--bg-soft)">
+  <div class="wrap">
+    <p class="eyebrow rv">ตัวอย่างทริป</p>
+    <h2 class="h2 rv">ดูก่อนว่าจะได้อะไร</h2>
+    <p class="lead rv">ตัวอย่างทริปโตเกียว 4 วัน 3 คืน ในแต่ละแพ็กเกจ</p>
+    <div class="tabs rv" role="tablist" aria-label="แพ็กเกจ">
+      <button type="button" class="tab" role="tab" id="tab-free" aria-controls="tp-free" aria-selected="true">Free</button>
+      <button type="button" class="tab" role="tab" id="tab-plus" aria-controls="tp-plus" aria-selected="false" tabindex="-1">Plus <small>เร็ว ๆ นี้</small></button>
+      <button type="button" class="tab" role="tab" id="tab-pro" aria-controls="tp-pro" aria-selected="false" tabindex="-1">Pro <small>เร็ว ๆ นี้</small></button>
+    </div>
+
+    <div class="tpanel" role="tabpanel" id="tp-free" aria-labelledby="tab-free">
+      <p class="tp-note"><b>Free · ฿0</b> แพลนรายวันส่งเป็นอีเมล เปิดอ่านได้ในทุกแอปอีเมล</p>
+      <div class="mk mk-mail">
+        <div class="mk-bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>กล่องจดหมาย</span></div>
+        <div class="mk-mailhead"><span class="mk-av" aria-hidden="true">n</span><div><b>Naviqo</b><small>แพลนเที่ยวโตเกียวของคุณ</small></div><em class="mk-tag">ตัวอย่าง</em></div>
+        <div class="mk-pad">
+          <div class="mk-hero">
+            <small>เครื่องลงฮาเนดะ 14:30 · 2 คน</small>
+            <b>โตเกียว 4 วัน 3 คืน</b>
+            <div class="mk-chips"><span>เมือง ช้อปปิ้ง</span><span>ตะลุยกิน</span><span>งบ ~20,000 ฿/คน</span></div>
+          </div>
+          <div class="mk-grid">
+            <div class="mk-card">
+              <p class="mk-lbl">วันที่ 1 · ชินจูกุ</p>
+              <div class="mk-row"><em>16:00</em><span>เช็กอินโรงแรมย่านชินจูกุ</span></div>
+              <div class="mk-row"><em>17:30</em><span>ชมวิวฟรีที่ตึกรัฐบาลกรุงโตเกียว</span></div>
+              <div class="mk-row"><em>19:30</em><span>มื้อเย็นที่ซอยโอโมอิเดะ โยโคโจ</span></div>
+            </div>
+            <div class="mk-card">
+              <p class="mk-lbl">วันที่ 2 · อาซากุสะ–กินซ่า</p>
+              <div class="mk-row"><em>08:30</em><span>วัดเซ็นโซจิ ก่อนคนเยอะ</span></div>
+              <div class="mk-row"><em>11:30</em><span>ตลาดนอกสึกิจิ มื้อกลางวันซูชิ</span></div>
+              <div class="mk-row"><em>14:00</em><span>เดินเล่นช้อปปิ้งย่านกินซ่า</span></div>
+              <div class="mk-row"><em>18:30</em><span>ชิบูย่าครอสซิ่งตอนค่ำ</span></div>
+            </div>
+          </div>
+          <div class="mk-grid">
+            <div class="mk-card">
+              <p class="mk-lbl">งบต่อคน (ไม่รวมตั๋วเครื่องบิน)</p>
+              <div class="mk-bud"><span>ที่พัก</span><i style="width:70%"></i></div>
+              <div class="mk-bud"><span>อาหาร</span><i style="width:48%"></i></div>
+              <div class="mk-bud"><span>เดินทาง</span><i style="width:22%"></i></div>
+              <div class="mk-bud"><span>กิจกรรม</span><i style="width:18%"></i></div>
+              <p class="mk-tot">รวม <b>19,500 ฿</b></p>
+            </div>
+            <div class="mk-card">
+              <p class="mk-lbl">ทิปก่อนเดินทาง</p>
+              <ul class="mk-tips"><li>ใช้บัตร Suica หรือ PASMO ขึ้นรถไฟและซื้อของในร้านสะดวกซื้อได้</li><li>วันแรกจัดเบา ๆ เผื่อเวลาจากสนามบินเข้าเมือง</li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tpanel" role="tabpanel" id="tp-plus" aria-labelledby="tab-plus" hidden>
+      <p class="tp-note"><b>Plus · ฿99</b><span class="tp-soon">เร็ว ๆ นี้</span><br> แพลนเป็นไฟล์ PDF จัดหน้าสวย พิมพ์ได้ เปิดดูออฟไลน์ได้ พร้อมแนะนำที่พักและการเดินทาง</p>
+      <div class="pdf" aria-label="ตัวอย่างหน้า PDF">
+        <div class="pdf-cover"><div><small>NAVIQO TRAVEL GUIDE</small><b>โตเกียว<br>4 วัน 3 คืน</b></div><span>2 คน<br>งบ ~20,000 ฿/คน</span></div>
+        <h4>ที่พักแนะนำ</h4>
+        <p>ย่านชินจูกุ ใกล้สถานีใหญ่ ไปสนามบินและย่านอื่นได้ง่าย มีร้านอาหารเปิดดึก</p>
+        <h4>การเดินทาง</h4>
+        <p>จากฮาเนดะเข้าเมืองด้วยรถไฟหรือรถบัส ในเมืองใช้รถไฟใต้ดินกับสาย JR ยามาโนเตะ</p>
+        <h4>วันที่ 1 · ชินจูกุ</h4>
+        <div class="pdf-row"><em>16:00</em><span>เช็กอินโรงแรม</span></div>
+        <div class="pdf-row"><em>17:30</em><span>ชมวิวฟรีที่ตึกรัฐบาลกรุงโตเกียว</span></div>
+        <div class="pdf-row"><em>19:30</em><span>มื้อเย็นที่ซอยโอโมอิเดะ โยโคโจ</span></div>
+        <div class="pdf-foot"><span>naviqo · ตัวอย่าง</span><span>หน้า 2 / 8</span></div>
+      </div>
+    </div>
+
+    <div class="tpanel" role="tabpanel" id="tp-pro" aria-labelledby="tab-pro" hidden>
+      <p class="tp-note"><b>Pro · ฿129</b><span class="tp-soon">เร็ว ๆ นี้</span><br> เว็บแพลนส่วนตัวแบบ interactive มีค่าเดินทางระหว่างแต่ละที่ พยากรณ์อากาศ แผนที่รายวัน และแชร์ลิงก์ให้คนที่ไปด้วยได้</p>
+      <div><div class="mk">
+        <div class="mk-bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>Naviqo · ทริปของฉัน</span><em class="mk-tag" style="margin-left:auto">ตัวอย่าง</em></div>
+        <div class="mk-body">
+          <aside class="mk-side">
+            <p class="mk-lbl">ทริปของฉัน</p>
+            <div class="mk-trip on"><b>โตเกียว</b><small>4 วัน 3 คืน · 2 คน</small></div>
+            <div class="mk-trip"><b>เชียงใหม่</b><small>3 วัน 2 คืน · 2 คน</small></div>
+            <div class="mk-trip"><b>เกาะกูด</b><small>ร่างแพลน</small></div>
+            <div class="mk-new">+ ขอแพลนใหม่</div>
+          </aside>
+          <div class="mk-main">
+            <div class="mk-hero">
+              <small>แพลนพร้อมแล้ว · พยากรณ์อากาศ แดดออก 4–11°C</small>
+              <b>โตเกียว 4 วัน 3 คืน</b>
+              <div class="mk-chips"><span>เมือง ช้อปปิ้ง</span><span>งบ ~20,000 ฿/คน</span><span>รถไฟ + เดิน</span></div>
+            </div>
+            <div class="mk-grid">
+              <div class="mk-card">
+                <p class="mk-lbl">วันที่ 2 · อาซากุสะ–กินซ่า</p>
+                <div class="mk-row"><em>08:30</em><span>วัดเซ็นโซจิ <small>· รถไฟ 30 นาที</small></span></div>
+                <div class="mk-row"><em>11:30</em><span>ตลาดนอกสึกิจิ <small>· รถไฟ 20 นาที</small></span></div>
+                <div class="mk-row"><em>14:00</em><span>ย่านกินซ่า <small>· เดิน 15 นาที</small></span></div>
+                <div class="mk-row"><em>18:30</em><span>ชิบูย่าครอสซิ่ง <small>· รถไฟ 20 นาที</small></span></div>
+              </div>
+              <div class="mk-card">
+                <p class="mk-lbl">งบต่อคน</p>
+                <div class="mk-bud"><span>ที่พัก</span><i style="width:70%"></i></div>
+                <div class="mk-bud"><span>อาหาร</span><i style="width:45%"></i></div>
+                <div class="mk-bud"><span>เดินทาง</span><i style="width:35%"></i></div>
+                <div class="mk-bud"><span>กิจกรรม</span><i style="width:25%"></i></div>
+                <p class="mk-tot">รวม <b>19,500 ฿</b></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="how-cta rv"><a href="#start" data-track="free_cta_clicked">เริ่มวางแผนทริปฟรี →</a></p>
+  </div>
+</section>
+
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('#sample [role=tab]'));
+  function sel(t,focus){
+    tabs.forEach(function(x){ var on=x===t; x.setAttribute('aria-selected',on?'true':'false'); x.tabIndex=on?0:-1; document.getElementById(x.getAttribute('aria-controls')).hidden=!on; });
+    if(focus) t.focus();
+    if(window.nqTrack) nqTrack('sample_trip_view',{tier:t.id.replace('tab-','')});
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){ sel(t); });
+    t.addEventListener('keydown',function(e){ var k=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0; if(k){ e.preventDefault(); sel(tabs[(i+k+tabs.length)%tabs.length],true); } });
+  });
+})();
+</script>
 
 <style>
 .sec{padding:96px 0}
@@ -263,9 +444,10 @@ a{color:var(--accent);text-decoration:none}
         <ul>
           <li>แพลนเที่ยวรายวัน ส่งทางอีเมล</li>
           <li>จัดตามงบและสไตล์ของคุณ</li>
+          <li>สรุปงบต่อคน และทิปก่อนเดินทาง</li>
           <li>ตอบกลับอีเมลเพื่อขอปรับแพลนได้</li>
         </ul>
-        <a class="btn" href="#start" style="border:1px solid var(--accent);color:var(--accent)">ทดลองใช้ฟรี</a>
+        <a class="btn" href="#start" data-track="free_cta_clicked" style="border:1px solid var(--accent);color:var(--accent)">ทดลองใช้ฟรี</a>
       </div>
       <div class="rv plan">
         <span class="tag" style="background:var(--sky);color:var(--soon)">เร็ว ๆ นี้</span>
@@ -294,6 +476,23 @@ a{color:var(--accent);text-decoration:none}
         </ul>
         <a class="btn" href="/premium?tier=pro" data-lg style="background:var(--accent);color:var(--accent-ink)">จองสิทธิ์ล่วงหน้า</a>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="sec">
+  <div class="wrap">
+    <p class="eyebrow rv">คำถามที่พบบ่อย</p>
+    <h2 class="h2 rv">ก่อนเริ่ม อาจสงสัยเรื่องนี้</h2>
+    <div class="faq rv">
+      <details><summary>Naviqo คืออะไร</summary><p>บริการวางแผนเที่ยวรายวันจากข้อมูลที่คุณกรอก แพ็กเกจ Free ส่งแพลนทางอีเมล Plus เป็นไฟล์ PDF และ Pro เป็นหน้าเว็บส่วนตัวของทริป มีคำถามติดต่อทีมงานได้ที่อีเมลด้านล่างของหน้านี้</p></details>
+      <details><summary>ใช้ AI หรือคนจัดแพลน</summary><p>แพลนจัดทำโดยใช้ AI ช่วย ตามเงื่อนไขทั้งหมดที่คุณบอก และอาจมีทีมงานตรวจทาน</p></details>
+      <details><summary>ต้องรอนานแค่ไหน</summary><p>ปกติแพลนส่งถึงอีเมลภายในไม่กี่นาที ถ้ายังไม่เห็น ให้ดูในจดหมายขยะ (Spam) หรือแท็บโปรโมชัน</p></details>
+      <details><summary>ฟรีจริงไหม ขอได้กี่ครั้ง</summary><p>ฟรีจริง ไม่ต้องสมัครสมาชิกและไม่ต้องใช้บัตร ขอได้สูงสุด 3 แพลนต่ออีเมลในช่วง 24 ชั่วโมง</p></details>
+      <details><summary>ถ้าข้อมูลในแพลนไม่ถูกต้อง ทำอย่างไร</summary><p>ราคา เวลาเปิดปิด และค่าเดินทางในแพลนเป็นการประมาณ ควรตรวจสอบกับสถานที่ก่อนเดินทาง ถ้าอยากให้ปรับตรงไหน ตอบกลับอีเมลแพลนได้เลย</p></details>
+      <details><summary>ข้อมูลส่วนตัวของฉันปลอดภัยไหม</summary><p>เราใช้ข้อมูลของคุณเพื่อจัดและส่งแพลนเท่านั้น ข้อมูลอย่างการแพ้อาหารใช้เพื่อจัดแพลนให้เหมาะกับคุณ เราไม่ขายข้อมูลของคุณ และคุณขอให้ลบได้ทุกเมื่อ อ่านเพิ่มที่<a href="/privacy" data-lg>นโยบายความเป็นส่วนตัว</a></p></details>
+      <details><summary>Plus และ Pro ต่างจาก Free อย่างไร เปิดเมื่อไหร่</summary><p>Plus ได้แพลนเป็น PDF พิมพ์ได้และดูออฟไลน์ได้ Pro ได้หน้าเว็บส่วนตัวพร้อมแผนที่และแชร์ลิงก์ได้ ทั้งสองแพ็กเกจยังไม่เปิดขาย ดูตัวอย่างได้ในหัวข้อตัวอย่างทริปด้านบน</p></details>
+      <details><summary>ถ้าไม่พอใจ ขอคืนเงินได้ไหม</summary><p>สำหรับ Plus และ Pro ถ้าได้รับแพลนแล้วไม่พอใจ ขอคืนเงินเต็มจำนวนได้ภายใน 7 วัน อ่านเพิ่มที่<a href="/refund" data-lg>นโยบายการคืนเงิน</a></p></details>
     </div>
   </div>
 </section>
@@ -499,7 +698,7 @@ fieldset.step[hidden]{display:none}
         <div class="chips needs" role="group" aria-label="อาหาร"><button type="button" class="chip" aria-pressed="false" data-v="แพ้ถั่ว">แพ้ถั่ว</button><button type="button" class="chip" aria-pressed="false" data-v="แพ้กุ้ง / อาหารทะเล">แพ้กุ้ง / อาหารทะเล</button><button type="button" class="chip" aria-pressed="false" data-v="มังสวิรัติ / วีแกน">มังสวิรัติ / วีแกน</button><button type="button" class="chip" aria-pressed="false" data-v="ฮาลาล">ฮาลาล</button><button type="button" class="chip" aria-pressed="false" data-v="ไม่ทานเนื้อวัว">ไม่ทานเนื้อวัว</button><button type="button" class="chip" aria-pressed="false" data-v="ไม่ทานเผ็ด">ไม่ทานเผ็ด</button></div>
         <span class="sub">คนที่ไปด้วย</span>
         <div class="chips needs" role="group" aria-label="คนที่ไปด้วย"><button type="button" class="chip" aria-pressed="false" data-v="มีผู้สูงอายุ">มีผู้สูงอายุ</button><button type="button" class="chip" aria-pressed="false" data-v="มีเด็กเล็ก">มีเด็กเล็ก</button><button type="button" class="chip" aria-pressed="false" data-v="กลัวความสูง">กลัวความสูง</button><button type="button" class="chip" aria-pressed="false" data-v="เดินไม่สะดวก / ใช้รถเข็น">เดินไม่สะดวก / ใช้รถเข็น</button><button type="button" class="chip" aria-pressed="false" data-v="เมารถ เมาเรือ">เมารถ เมาเรือ</button><button type="button" class="chip" aria-pressed="false" data-v="ไม่ชอบตื่นเช้า">ไม่ชอบตื่นเช้า</button></div><button type="button" class="ms-done">เสร็จ</button></div></details></div>
-      <p class="hint pdpa" style="margin:-8px 0 14px">ข้อมูลอาหารและสุขภาพใช้เพื่อจัดแพลนของคุณเท่านั้น ไม่เปิดเผยต่อผู้อื่น</p>
+      <p class="hint pdpa" style="margin:-8px 0 14px">ข้อมูลอาหารและสุขภาพใช้เพื่อจัดแพลนให้เหมาะกับคุณเท่านั้น เราไม่ขายข้อมูลของคุณ</p>
       <div class="field"><label for="detail">อื่น ๆ (ถ้ามี)</label>
         <textarea id="detail" name="detail" placeholder="เช่น อยากไปคาเฟ่วิวภูเขา มีวันเกิดแฟนระหว่างทริป"></textarea></div>
       </fieldset>
@@ -842,7 +1041,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 44px;font-size:13px;color
 </script>
 <script>
 (function(){
-  var D={"สร้างทริปของคุณ": "Plan your trip", "ขั้นตอน": "Step", "จุดหมาย": "Destination", "สไตล์และงบ": "Style & budget", "รับแพลน": "Get your plan", "ทริปต่อไป อยากไปที่ไหน?": "Where's your next trip?", "จุดหมายยอดนิยม": "Popular destinations", "ยังไม่แน่ใจวันเดินทาง": "Not sure of my dates yet", "ประมาณกี่วัน": "About how many days", "มากกว่า 7 วัน": "More than 7 days", "ไปกับใคร เดินทางยังไง?": "Who's going, and how will you get around?", "ถึงที่หมายวันแรกกี่โมง": "Arrival time on day 1", "ไม่บังคับ": "optional", "ออกจากที่หมายวันสุดท้ายกี่โมง": "Departure time on the last day", "เช่น เวลาเครื่องลงและเวลาเครื่องออก เราจะจัดวันแรกและวันสุดท้ายให้ทัน": "e.g. when your flight lands and leaves, so day 1 and the last day fit around them", "ชอบเที่ยวแบบไหน งบเท่าไหร่?": "What's your style and budget?", "ระบุเอง": "Enter an amount", "งบต่อคน (บาท)": "Budget per person (THB)", "เช่น 10000": "e.g. 10000", "ที่ที่ต้องไปให้ได้": "Must-visit places", "เช่น วัดเซ็นโซจิ ตลาดปลาสึกิจิ": "e.g. Sensō-ji, Tsukiji fish market", "ข้อมูลอาหารและสุขภาพใช้เพื่อจัดแพลนของคุณเท่านั้น ไม่เปิดเผยต่อผู้อื่น": "Food and health details are used only to plan your trip and are never shared.", "จะส่งแพลนไปที่ไหนดี?": "Where should we send your plan?", "เราใช้ชื่อและอีเมลเพื่อส่งแพลนให้คุณเท่านั้น อ่าน": "We use your name and email only to send your plan. Read our", "‹ ย้อนกลับ": "‹ Back", "ถัดไป →": "Next →", "ไม่ต้องสมัครสมาชิก · ไม่ต้องใช้บัตรเครดิต · แพลนส่งถึงอีเมลของคุณ": "No sign-up · No credit card · Plan sent to your inbox", "ยังไม่กำหนดวัน": "Dates not set", "กรุณาเลือกวันไปและวันกลับ หรือติ๊กว่ายังไม่แน่ใจ": "Please pick your dates, or tick “not sure yet”", "กรุณาใส่งบต่อคน": "Please enter a budget per person", "กรุณากรอกชื่อ": "Please enter your name", "กรุณากรอกอีเมลให้ถูกต้อง": "Please enter a valid email", "อีเมลผิด? แก้แล้วส่งใหม่": "Wrong email? Fix it and resend", "Naviqo ทดลองใช้ฟรี": "Naviqo Free Trial", "เมนูหลัก": "Main menu", "Naviqo หน้าแรก": "Naviqo home", "ฟีเจอร์": "Features", "แพ็กเกจ": "Plans", "ติดต่อ": "Contact", "ทดลองฟรี": "Try free", "ใหม่ · ให้เราวางแพลนเที่ยวให้คุณฟรี": "New · Get a free trip plan from us", "ทริปในฝัน": "Your dream trip", "วางแผนเสร็จในที่เดียว": "planned in one place", "บอกเราว่าอยากไปไหน กี่วัน งบเท่าไหร่ Naviqo จะจัดแพลนเที่ยวที่ลงตัวส่งถึงอีเมลคุณ": "Tell us where, how many days and your budget. Naviqo builds a trip plan that fits and sends it to your inbox.", "ขอแพลนเที่ยวฟรี": "Get a free trip plan", "ดูแพ็กเกจ ›": "See plans ›", "Naviqo · ทริปของฉัน": "Naviqo · My trips", "ทริปของฉัน": "My trips", "เชียงใหม่": "Chiang Mai", "15–17 ม.ค. · 2 คน": "Jan 15–17 · 2 people", "โตเกียว": "Tokyo", "เม.ย. · 4 คน": "Apr · 4 people", "เกาะกูด": "Koh Kood", "ร่างแพลน": "Draft plan", "+ ขอแพลนใหม่": "+ New plan", "แพลนพร้อมแล้ว": "Plan ready", "เชียงใหม่ 3 วัน 2 คืน": "Chiang Mai 3 days 2 nights", "ตะลุยกิน คาเฟ่": "Food & cafés", "งบ ~8,500 ฿/คน": "Budget ~฿8,500/person", "เช่ารถขับเอง": "Self-drive rental", "วันที่ 1": "Day 1", "คาเฟ่วิวดอยสุเทพ": "Doi Suthep view café", "ข้าวซอยร้านดังนิมมาน": "Khao soi in Nimman", "วัดพระธาตุดอยสุเทพ": "Wat Phra That Doi Suthep", "ถนนคนเดินวันอาทิตย์": "Sunday Walking Street", "งบต่อคน": "Budget per person", "ที่พัก": "Stay", "อาหาร": "Food", "เดินทาง": "Transport", "กิจกรรม": "Activities", "รวม": "Total", "8,450 ฿": "฿8,450", "ทำไมต้อง Naviqo": "Why Naviqo", "ทุกอย่างที่ทริปต้องมี ในแพลนเดียว": "Everything your trip needs, in one plan", "ไม่ต้องเปิดสิบแท็บหาข้อมูลเองอีกต่อไป": "No more juggling ten tabs to research it yourself", "แพลนรายวันครบ": "Full day-by-day plan", "ที่เที่ยว ที่กิน และเวลาเดินทาง เรียงให้เป็นวันต่อวัน": "Sights, food and travel times laid out day by day", "ตรงงบ ตรงสไตล์": "Fits your budget and style", "จัดตามงบ จำนวนคน และสไตล์ที่คุณชอบ ไม่ใช่แพลนสำเร็จรูป": "Built around your budget, group size and the way you like to travel, not a template", "ส่งถึงอีเมล": "Sent to your email", "ได้แพลนพร้อมใช้ในกล่องจดหมาย เปิดดูได้ทุกที่ระหว่างทริป": "Get a ready-to-use plan in your inbox, open it anywhere on the trip", "เริ่มฟรีวันนี้ อัปเกรดเมื่อพร้อม": "Start free today, upgrade when you're ready", "แพ็กเกจแบบชำระเงินกำลังจะมาเร็ว ๆ นี้": "Paid plans are coming soon", "เปิดให้ใช้แล้ว": "Available now", "฿0": "฿0", "/ เดือน": "/ month", "แพลนเที่ยวรายวัน 1 ทริป": "Day-by-day plan for 1 trip", "จัดตามงบและสไตล์ของคุณ": "Tailored to your budget and style", "ส่งแพลนให้ทางอีเมล": "Plan delivered by email", "ทดลองใช้ฟรี": "Try it free", "฿—": "฿—", "ทุกอย่างใน Free": "Everything in Free", "ขอแพลนได้ไม่จำกัด แก้ไขได้": "Unlimited plans with edits", "แนะนำที่พักและการเดินทางละเอียด": "Detailed stay and transport picks", "เร็ว ๆ นี้": "Coming soon", "ติดต่อเรา": "Contact us", "ทุกอย่างใน Pro": "Everything in Pro", "ทริปกลุ่มใหญ่และทริปบริษัท": "Large groups and company trips", "ผู้ดูแลทริปโดยเฉพาะ": "Dedicated trip manager", "บอกเราคร่าว ๆ ว่าอยากเที่ยวแบบไหน": "Tell us roughly how you like to travel", "กรอกรายละเอียดแล้วกดส่ง ทีม Naviqo จะส่งแพลนเที่ยวกลับไปทางอีเมล": "Fill in the details and send. The Naviqo team will email your trip plan back to you.", "ชื่อ": "Name", "ชื่อของคุณ": "Your name", "อีเมล": "Email", "อยากไปที่ไหน": "Where do you want to go?", "เช่น เชียงใหม่ หรือ โตเกียว ญี่ปุ่น": "e.g. Chiang Mai or Tokyo, Japan", "วันเดินทาง": "Travel date", "เลือกวันเดินทาง": "Pick a travel date", "เดือนก่อน": "Previous month", "เดือนถัดไป": "Next month", "อา": "Su", "จ": "Mo", "อ": "Tu", "พ": "We", "พฤ": "Th", "ศ": "Fr", "ส": "Sa", "ล้าง": "Clear", "วันนี้": "Today", "จำนวนวัน": "Number of days", "1 วัน (ไปเช้าเย็นกลับ)": "1 day (day trip)", "2 วัน 1 คืน": "2 days 1 night", "3 วัน 2 คืน": "3 days 2 nights", "4 วัน 3 คืน": "4 days 3 nights", "5 วัน 4 คืน": "5 days 4 nights", "6–7 วัน": "6–7 days", "มากกว่า 1 สัปดาห์": "More than 1 week", "ไปกี่คน": "How many people?", "เที่ยวคนเดียว": "Solo", "2 คน": "2 people", "3–4 คน": "3–4 people", "5–8 คน": "5–8 people", "มากกว่า 8 คน": "More than 8 people", "ไปกับใคร": "Who are you going with?", "คนเดียว": "Solo", "คู่รัก": "Partner", "เพื่อน": "Friends", "ครอบครัว": "Family", "ครอบครัวมีเด็กเล็ก": "Family with young kids", "ทีมงาน / บริษัท": "Team / company", "งบต่อคน (ไม่รวมตั๋วเครื่องบิน)": "Budget per person (excl. flights)", "ต่ำกว่า 3,000 บาท": "Under ฿3,000", "3,000–7,000 บาท": "฿3,000–7,000", "7,000–15,000 บาท": "฿7,000–15,000", "15,000–30,000 บาท": "฿15,000–30,000", "มากกว่า 30,000 บาท": "Over ฿30,000", "สไตล์การเที่ยว": "Travel style", "ชิล พักผ่อน": "Chill and relax", "ธรรมชาติ ทะเล ภูเขา": "Nature, sea and mountains", "เมือง ช้อปปิ้ง": "Cities and shopping", "วัฒนธรรม ประวัติศาสตร์": "Culture and history", "ผจญภัย กิจกรรม": "Adventure and activities", "ผสมหลายแบบ": "A mix of everything", "ขอบคุณที่ใช้ Naviqo": "Thanks for using Naviqo", "เราได้รับคำขอของคุณเรียบร้อยแล้ว แพลนเที่ยวจะส่งไปที่": "We've got your request. Your trip plan is on its way to", "เปิดกล่องจดหมาย แพลนมักมาถึงภายในไม่กี่นาที": "Check your inbox. Plans usually arrive within a few minutes.", "ถ้าไม่เห็น ให้ดูในจดหมายขยะ (Spam) หรือแท็บโปรโมชัน แล้วกด “ไม่ใช่สแปม”": "Don't see it? Check Spam or the Promotions tab and tap “Not spam”.", "อยากปรับแพลนตรงไหน ตอบกลับอีเมลนั้นได้เลย": "Want changes? Just reply to that email.", "ขอแพลนอีกทริป": "Plan another trip", "มีอะไรที่เราควรรู้ไหม": "Anything we should know?", "เลือกได้หลายข้อ ไม่เลือกก็ได้": "pick any, or none", "คนที่ไปด้วย": "Who's coming", "แพ้ถั่ว": "Nut allergy", "แพ้กุ้ง / อาหารทะเล": "Shrimp / seafood allergy", "มังสวิรัติ / วีแกน": "Vegetarian / vegan", "ฮาลาล": "Halal", "ความต้องการพิเศษ": "Special needs", "ถ้ามี": "optional", "เช่น แพ้อาหาร มีผู้สูงอายุ กลัวความสูง": "e.g. food allergies, older travellers, fear of heights", "เสร็จ": "Done", "ไม่ทานเนื้อวัว": "No beef", "ไม่ทานเผ็ด": "No spicy food", "มีผู้สูงอายุ": "Older travellers", "มีเด็กเล็ก": "Young kids", "กลัวความสูง": "Afraid of heights", "เดินไม่สะดวก / ใช้รถเข็น": "Limited walking / wheelchair", "เมารถ เมาเรือ": "Motion sickness", "ไม่ชอบตื่นเช้า": "Not a morning person", "อื่น ๆ (ถ้ามี)": "Anything else (optional)", "เช่น อยากไปคาเฟ่วิวภูเขา มีวันเกิดแฟนระหว่างทริป": "e.g. mountain-view cafés, a partner's birthday during the trip", "เลือกวันไป และวันกลับ": "Pick departure and return dates", "เลือกวันไป": "Pick departure date", "เลือกวันกลับ": "Pick return date", "เลือกเมือง": "Pick a city", "พิมพ์ชื่อเมืองหรือสถานที่": "Type a city or place", "ที่อื่น": "Somewhere else", "กรุณาบอกที่ที่อยากไป": "Please tell us where you want to go", "พิมพ์ประเทศหรือเมือง เช่น ญี่ปุ่น หรือ โอซาก้า": "Type a country or city, e.g. Japan or Osaka", "ยอดนิยม": "Popular", "เมืองใน": "Cities in", "ไม่เจอในรายการ พิมพ์ต่อได้เลย เราจะวางแผนตามที่พิมพ์": "Not in our list. Keep typing and we'll plan for what you wrote", "กรุณาเลือกวันไปและวันกลับ": "Please pick your departure and return dates", "ไทย": "Thailand", "ญี่ปุ่น": "Japan", "เกาหลีใต้": "South Korea", "ไต้หวัน": "Taiwan", "จีน": "China", "ฮ่องกง": "Hong Kong", "เวียดนาม": "Vietnam", "สิงคโปร์": "Singapore", "มาเลเซีย": "Malaysia", "อินโดนีเซีย": "Indonesia", "ลาว": "Laos", "ฝรั่งเศส": "France", "อิตาลี": "Italy", "สวิตเซอร์แลนด์": "Switzerland", "อังกฤษ": "United Kingdom", "ออสเตรเลีย": "Australia", "สหรัฐอเมริกา": "United States", "ประเทศอื่น": "Other country", "กรุงเทพฯ": "Bangkok", "ภูเก็ต": "Phuket", "กระบี่": "Krabi", "พัทยา": "Pattaya", "หัวหิน": "Hua Hin", "เชียงราย": "Chiang Rai", "เกาะสมุย": "Koh Samui", "น่าน": "Nan", "เขาใหญ่": "Khao Yai", "โตเกียว": "Tokyo", "โอซาก้า": "Osaka", "เกียวโต": "Kyoto", "ฮอกไกโด": "Hokkaido", "ฟุกุโอกะ": "Fukuoka", "โอกินาวา": "Okinawa", "นาโกย่า": "Nagoya", "โซล": "Seoul", "ปูซาน": "Busan", "เชจู": "Jeju", "ไทเป": "Taipei", "ไถจง": "Taichung", "เกาสง": "Kaohsiung", "เซี่ยงไฮ้": "Shanghai", "ปักกิ่ง": "Beijing", "ฉงชิ่ง": "Chongqing", "เฉิงตู": "Chengdu", "คุนหมิง": "Kunming", "มาเก๊า": "Macau", "ดานัง": "Da Nang", "ฮอยอัน": "Hoi An", "ฮานอย": "Hanoi", "ซาปา": "Sa Pa", "โฮจิมินห์": "Ho Chi Minh City", "ฟู้โกว๊ก": "Phu Quoc", "กัวลาลัมเปอร์": "Kuala Lumpur", "ปีนัง": "Penang", "ลังกาวี": "Langkawi", "บาหลี": "Bali", "จาการ์ตา": "Jakarta", "หลวงพระบาง": "Luang Prabang", "วังเวียง": "Vang Vieng", "เวียงจันทน์": "Vientiane", "ปารีส": "Paris", "นีซ": "Nice", "โรม": "Rome", "มิลาน": "Milan", "เวนิส": "Venice", "ฟลอเรนซ์": "Florence", "ซูริก": "Zurich", "อินเทอร์ลาเคน": "Interlaken", "ลูเซิร์น": "Lucerne", "ลอนดอน": "London", "เอดินบะระ": "Edinburgh", "ซิดนีย์": "Sydney", "เมลเบิร์น": "Melbourne", "นิวยอร์ก": "New York", "ลอสแอนเจลิส": "Los Angeles", "ซานฟรานซิสโก": "San Francisco", "เลือกได้หลายแบบ": "pick as many as you like", "ไม่เลือกก็ได้ เราจะจัดให้หลากหลาย": "Leave it blank and we'll mix it up", "ประหยัด / โฮสเทล": "Budget / hostel", "โรงแรมระดับกลาง": "Mid-range hotel", "โรงแรมหรู / รีสอร์ต": "Luxury hotel / resort", "บ้านพัก / วิลล่า": "House / villa", "จองไว้แล้ว": "Already booked", "การเดินทางที่นั่น": "Getting around there", "ขนส่งสาธารณะ": "Public transport", "ขับรถตัวเองไป": "Drive my own car", "รถรับส่ง / แท็กซี่": "Transfers / taxi", "ให้ Naviqo แนะนำ": "Let Naviqo suggest", "รายละเอียดเพิ่มเติม (ถ้ามี)": "More details (optional)", "เช่น อยากไปคาเฟ่วิวภูเขา ไม่ชอบตื่นเช้า มีผู้สูงอายุไปด้วย": "e.g. mountain-view cafés, not a morning person, travelling with older parents", "ทีมงานจะส่งแพลนเที่ยวกลับไปทางอีเมลที่คุณกรอก ไม่มีค่าใช้จ่าย ไม่ต้องใช้บัตร": "Our team will email your trip plan to the address you entered. Free, no card needed.", "วางแผนเที่ยวง่าย ๆ ตรงงบ ตรงสไตล์ ส่งถึงอีเมลคุณ": "Simple trip planning that fits your budget and style, sent to your inbox", "ติดต่อเรา:": "Contact us:", "ช่องทางติดต่อ Naviqo": "Naviqo contact channels", "© 2026 Naviqo สงวนลิขสิทธิ์": "© 2026 Naviqo. All rights reserved.", "ติดตามเราได้ทุกช่องทาง": "Follow us everywhere", "จ่ายครั้งเดียวต่อทริป ไม่ใช่รายเดือน แพ็กเกจแบบชำระเงินเปิดเร็ว ๆ นี้": "Pay once per trip, not monthly. Paid plans open soon.", "ไม่มีค่าสมาชิก ไม่ต่ออายุอัตโนมัติ ·": "No subscription, no auto-renewal ·", "ไม่มีค่าสมาชิก ไม่ต่ออายุอัตโนมัติ · ": "No subscription, no auto-renewal · ", "/ ทริป": "/ trip", "แพลนเที่ยวรายวันแบบพื้นฐาน": "Basic day-by-day plan", "แพลนรายวันแบบละเอียด": "Detailed day-by-day plan", "แก้ไขแพลนได้ 1 รอบ": "1 round of edits", "แนะนำที่พักและการเดินทาง": "Stay and transport picks", "คุ้มสุด": "Best value", "เพิ่มจาก Plus แค่ 30 บาท": "Just ฿30 more than Plus", "ทุกอย่างใน Plus": "Everything in Plus", "แก้ไขแพลนได้ไม่จำกัด": "Unlimited edits", "แยกงบละเอียดทุกหมวด": "Full budget breakdown", "แนะนำร้านอาหารทุกวัน": "Restaurant picks for every day", "ไฟล์ PDF ดูได้แบบออฟไลน์": "PDF you can use offline", "นโยบายการคืนเงิน": "Refund Policy", "ข้อกำหนดการใช้บริการ": "Terms of Service", "นโยบายความเป็นส่วนตัว": "Privacy Policy", "นโยบาย": "Policies", "แพ็กเกจรายเดือน ยกเลิกได้ทุกเมื่อ ·": "Monthly plans, cancel anytime ·", "แพ็กเกจรายเดือน ยกเลิกได้ทุกเมื่อ · ": "Monthly plans, cancel anytime · ", "กรุณาเลือกวันเดินทาง": "Please pick a travel date", "กำลังส่ง...": "Sending...", "ส่งไม่สำเร็จ ลองอีกครั้งนะ": "Couldn't send. Please try again.", "จองสิทธิ์ล่วงหน้า": "Pre-order", "แพลนเที่ยวรายวัน ส่งทางอีเมล": "Day-by-day plan by email", "ตอบกลับอีเมลเพื่อขอปรับแพลนได้": "Reply to the email to ask for changes", "แพลนเป็นไฟล์ PDF จัดหน้าสวย พิมพ์ได้": "Plan as a polished, printable PDF", "เปิดดูออฟไลน์ได้ระหว่างทริป": "Open it offline during the trip", "เว็บแพลนส่วนตัว กดดูได้แบบ interactive": "Your own interactive plan web page", "ค่าเดินทางและวิธีที่ดีที่สุดระหว่างแต่ละที่": "Travel cost and best way between each stop", "พยากรณ์อากาศช่วงวันที่ไป": "Weather forecast for your travel dates", "แผนที่เส้นทางของแต่ละวัน": "Map of each day's route", "แชร์ลิงก์ให้คนที่ไปด้วยได้": "Share the link with your travel companions"};
+  var D={"วิธีใช้งาน": "How it works", "ตัวอย่างทริป": "Sample trips", "ราคา": "Pricing", "คำถาม": "FAQ", "เริ่มฟรี": "Start free", "อยากเที่ยว": "Want to travel", "แต่ไม่อยากเสียเวลาวางแผน?": "but not spend hours planning?", "บอกเราว่าอยากไปไหน กี่วัน งบเท่าไหร่ Naviqo จัดที่เที่ยว ร้านอาหาร การเดินทาง และงบประมาณให้เป็นวันต่อวัน ส่งถึงอีเมลคุณ": "Tell us where, how long and your budget. Naviqo lays out places, food, getting around and costs day by day, and emails you the plan.", "เริ่มวางแผนทริปฟรี →": "Plan my trip free →", "ดูตัวอย่างแพลน ›": "See a sample plan ›", "ไม่ต้องสมัครสมาชิก · ไม่ต้องใช้บัตรเครดิต": "No sign-up · No credit card", "กล่องจดหมาย": "Inbox", "แพลนเที่ยวเชียงใหม่ของคุณ": "Your Chiang Mai trip plan", "ตัวอย่าง": "Sample", "อา. 17 – อ. 19 ม.ค. · 2 คน": "Sun 17 – Tue 19 Jan · 2 people", "วันที่ 1 · วันอาทิตย์": "Day 1 · Sunday", "วัดพระธาตุดอยสุเทพ ช่วงเช้าคนน้อย": "Wat Phra That Doi Suthep, before the crowds", "คาเฟ่วิวดอย ขาลงจากดอยสุเทพ": "Mountain-view café on the way down", "ข้าวซอยร้านดังย่านนิมมาน": "Khao soi at a famous Nimman spot", "ถนนคนเดินวันอาทิตย์ ประตูท่าแพ": "Sunday Walking Street, Tha Phae Gate", "ได้แพลนเที่ยวใน 3 ขั้นตอน": "Your trip plan in 3 steps", "ไม่ต้องสมัครสมาชิก ไม่ต้องใช้บัตร ใช้เวลากรอกประมาณ 2 นาที": "No sign-up, no card. About 2 minutes to fill in.", "บอกเราว่าอยากเที่ยวแบบไหน": "Tell us your kind of trip", "ตอบ 4 ขั้นตอนสั้น ๆ ที่ไหน ไปกับใคร สไตล์และงบ แล้วใส่อีเมลที่จะรับแพลน": "Answer 4 short steps: where, who's going, style and budget, then the email to send it to.", "Naviqo จัดแพลนให้คุณ": "Naviqo builds your plan", "แพลนจัดทำโดยใช้ AI ช่วย ตามเงื่อนไขที่คุณบอก เช่น งบ แพ้อาหาร หรือมีผู้สูงอายุไปด้วย และอาจมีทีมงานตรวจทาน": "Plans are made with the help of AI, following what you told us, like budget, food allergies or older travellers, and may be reviewed by our team.", "รับแพลนทางอีเมล": "Get it by email", "แพลนรายวันพร้อมงบต่อคนและทิป ส่งถึงกล่องจดหมาย อยากปรับตรงไหน ตอบกลับอีเมลได้เลย": "A day-by-day plan with a per-person budget and tips, in your inbox. Want changes? Just reply.", "ดูก่อนว่าจะได้อะไร": "See what you get first", "ตัวอย่างทริปโตเกียว 4 วัน 3 คืน ในแต่ละแพ็กเกจ": "A 4-day Tokyo trip in each plan", "แพลนรายวันส่งเป็นอีเมล เปิดอ่านได้ในทุกแอปอีเมล": "A day-by-day plan by email, readable in any mail app.", "แพลนเที่ยวโตเกียวของคุณ": "Your Tokyo trip plan", "เครื่องลงฮาเนดะ 14:30 · 2 คน": "Lands at Haneda 14:30 · 2 people", "โตเกียว 4 วัน 3 คืน": "Tokyo, 4 days 3 nights", "ตะลุยกิน": "Foodie", "งบ ~20,000 ฿/คน": "~20,000 ฿/person", "วันที่ 1 · ชินจูกุ": "Day 1 · Shinjuku", "เช็กอินโรงแรมย่านชินจูกุ": "Check in to a hotel in Shinjuku", "ชมวิวฟรีที่ตึกรัฐบาลกรุงโตเกียว": "Free city views at the Tokyo Metropolitan Government Building", "มื้อเย็นที่ซอยโอโมอิเดะ โยโคโจ": "Dinner in Omoide Yokocho", "วันที่ 2 · อาซากุสะ–กินซ่า": "Day 2 · Asakusa–Ginza", "วัดเซ็นโซจิ ก่อนคนเยอะ": "Sensō-ji before the crowds", "ตลาดนอกสึกิจิ มื้อกลางวันซูชิ": "Sushi lunch at Tsukiji Outer Market", "เดินเล่นช้อปปิ้งย่านกินซ่า": "Stroll and shop in Ginza", "ชิบูย่าครอสซิ่งตอนค่ำ": "Shibuya Crossing at night", "ทิปก่อนเดินทาง": "Tips before you go", "ใช้บัตร Suica หรือ PASMO ขึ้นรถไฟและซื้อของในร้านสะดวกซื้อได้": "Use a Suica or PASMO card for trains and convenience stores.", "วันแรกจัดเบา ๆ เผื่อเวลาจากสนามบินเข้าเมือง": "Day 1 is light to allow time from the airport.", "แพลนเป็นไฟล์ PDF จัดหน้าสวย พิมพ์ได้ เปิดดูออฟไลน์ได้ พร้อมแนะนำที่พักและการเดินทาง": "A designed, printable PDF you can open offline, with where to stay and how to get around.", "ตัวอย่างหน้า PDF": "Sample PDF page", "ที่พักแนะนำ": "Where to stay", "ย่านชินจูกุ ใกล้สถานีใหญ่ ไปสนามบินและย่านอื่นได้ง่าย มีร้านอาหารเปิดดึก": "Shinjuku: by a major station, easy to reach the airport and other areas, with late-night food.", "การเดินทาง": "Getting around", "จากฮาเนดะเข้าเมืองด้วยรถไฟหรือรถบัส ในเมืองใช้รถไฟใต้ดินกับสาย JR ยามาโนเตะ": "From Haneda take the train or airport bus. In the city, use the subway and the JR Yamanote Line.", "เช็กอินโรงแรม": "Hotel check-in", "naviqo · ตัวอย่าง": "naviqo · sample", "หน้า 2 / 8": "Page 2 / 8", "เว็บแพลนส่วนตัวแบบ interactive มีค่าเดินทางระหว่างแต่ละที่ พยากรณ์อากาศ แผนที่รายวัน และแชร์ลิงก์ให้คนที่ไปด้วยได้": "Your own interactive trip page with travel times and costs between stops, the weather forecast, daily maps and a link to share with your group.", "4 วัน 3 คืน · 2 คน": "4 days 3 nights · 2 people", "3 วัน 2 คืน · 2 คน": "3 days 2 nights · 2 people", "แพลนพร้อมแล้ว · พยากรณ์อากาศ แดดออก 4–11°C": "Plan ready · Forecast: sunny, 4–11°C", "รถไฟ + เดิน": "Train + walking", "วัดเซ็นโซจิ": "Sensō-ji", "· รถไฟ 30 นาที": "· 30 min by train", "ตลาดนอกสึกิจิ": "Tsukiji Outer Market", "· รถไฟ 20 นาที": "· 20 min by train", "ย่านกินซ่า": "Ginza", "· เดิน 15 นาที": "· 15 min walk", "ชิบูย่าครอสซิ่ง": "Shibuya Crossing", "สรุปงบต่อคน และทิปก่อนเดินทาง": "Per-person budget and travel tips", "คำถามที่พบบ่อย": "FAQ", "ก่อนเริ่ม อาจสงสัยเรื่องนี้": "Questions before you start", "Naviqo คืออะไร": "What is Naviqo?", "บริการวางแผนเที่ยวรายวันจากข้อมูลที่คุณกรอก แพ็กเกจ Free ส่งแพลนทางอีเมล Plus เป็นไฟล์ PDF และ Pro เป็นหน้าเว็บส่วนตัวของทริป มีคำถามติดต่อทีมงานได้ที่อีเมลด้านล่างของหน้านี้": "A service that builds a day-by-day trip plan from the details you enter. Free comes by email, Plus as a PDF and Pro as a private web page for your trip. Questions? Email the team at the address at the bottom of this page.", "ใช้ AI หรือคนจัดแพลน": "Is it AI or a person?", "แพลนจัดทำโดยใช้ AI ช่วย ตามเงื่อนไขทั้งหมดที่คุณบอก และอาจมีทีมงานตรวจทาน": "Plans are made with the help of AI, following everything you told us, and may be reviewed by our team.", "ต้องรอนานแค่ไหน": "How long does it take?", "ปกติแพลนส่งถึงอีเมลภายในไม่กี่นาที ถ้ายังไม่เห็น ให้ดูในจดหมายขยะ (Spam) หรือแท็บโปรโมชัน": "Plans usually arrive within a few minutes. If you don't see it, check Spam or the Promotions tab.", "ฟรีจริงไหม ขอได้กี่ครั้ง": "Is it really free? How many can I get?", "ฟรีจริง ไม่ต้องสมัครสมาชิกและไม่ต้องใช้บัตร ขอได้สูงสุด 3 แพลนต่ออีเมลในช่วง 24 ชั่วโมง": "Yes. No sign-up and no card. You can get up to 3 plans per email address in 24 hours.", "ถ้าข้อมูลในแพลนไม่ถูกต้อง ทำอย่างไร": "What if something in the plan is wrong?", "ราคา เวลาเปิดปิด และค่าเดินทางในแพลนเป็นการประมาณ ควรตรวจสอบกับสถานที่ก่อนเดินทาง ถ้าอยากให้ปรับตรงไหน ตอบกลับอีเมลแพลนได้เลย": "Prices, opening hours and travel costs are estimates, so check with the place before you go. To change anything, just reply to the plan email.", "ข้อมูลส่วนตัวของฉันปลอดภัยไหม": "Is my personal data safe?", "เราใช้ข้อมูลของคุณเพื่อจัดและส่งแพลนเท่านั้น ข้อมูลอย่างการแพ้อาหารใช้เพื่อจัดแพลนให้เหมาะกับคุณ เราไม่ขายข้อมูลของคุณ และคุณขอให้ลบได้ทุกเมื่อ อ่านเพิ่มที่": "We use your data only to make and send your plan. Details like food allergies are used to fit the plan to you. We don't sell your data, and you can ask us to delete it at any time. Read more in our", "Plus และ Pro ต่างจาก Free อย่างไร เปิดเมื่อไหร่": "How are Plus and Pro different, and when do they open?", "Plus ได้แพลนเป็น PDF พิมพ์ได้และดูออฟไลน์ได้ Pro ได้หน้าเว็บส่วนตัวพร้อมแผนที่และแชร์ลิงก์ได้ ทั้งสองแพ็กเกจยังไม่เปิดขาย ดูตัวอย่างได้ในหัวข้อตัวอย่างทริปด้านบน": "Plus gives you a printable PDF you can open offline. Pro gives you a private web page with maps and a share link. Neither is on sale yet. See the samples in Sample trips above.", "ถ้าไม่พอใจ ขอคืนเงินได้ไหม": "Can I get a refund if I'm not happy?", "สำหรับ Plus และ Pro ถ้าได้รับแพลนแล้วไม่พอใจ ขอคืนเงินเต็มจำนวนได้ภายใน 7 วัน อ่านเพิ่มที่": "For Plus and Pro, if you're not happy with your plan you can get a full refund within 7 days. Read more in our", "สร้างทริปของคุณ": "Plan your trip", "ขั้นตอน": "Step", "จุดหมาย": "Destination", "สไตล์และงบ": "Style & budget", "รับแพลน": "Get your plan", "ทริปต่อไป อยากไปที่ไหน?": "Where's your next trip?", "จุดหมายยอดนิยม": "Popular destinations", "ยังไม่แน่ใจวันเดินทาง": "Not sure of my dates yet", "ประมาณกี่วัน": "About how many days", "มากกว่า 7 วัน": "More than 7 days", "ไปกับใคร เดินทางยังไง?": "Who's going, and how will you get around?", "ถึงที่หมายวันแรกกี่โมง": "Arrival time on day 1", "ไม่บังคับ": "optional", "ออกจากที่หมายวันสุดท้ายกี่โมง": "Departure time on the last day", "เช่น เวลาเครื่องลงและเวลาเครื่องออก เราจะจัดวันแรกและวันสุดท้ายให้ทัน": "e.g. when your flight lands and leaves, so day 1 and the last day fit around them", "ชอบเที่ยวแบบไหน งบเท่าไหร่?": "What's your style and budget?", "ระบุเอง": "Enter an amount", "งบต่อคน (บาท)": "Budget per person (THB)", "เช่น 10000": "e.g. 10000", "ที่ที่ต้องไปให้ได้": "Must-visit places", "เช่น วัดเซ็นโซจิ ตลาดปลาสึกิจิ": "e.g. Sensō-ji, Tsukiji fish market", "ข้อมูลอาหารและสุขภาพใช้เพื่อจัดแพลนให้เหมาะกับคุณเท่านั้น เราไม่ขายข้อมูลของคุณ": "Food and health details are used only to fit the plan to you. We don't sell your data.", "จะส่งแพลนไปที่ไหนดี?": "Where should we send your plan?", "เราใช้ชื่อและอีเมลเพื่อส่งแพลนให้คุณเท่านั้น อ่าน": "We use your name and email only to send your plan. Read our", "‹ ย้อนกลับ": "‹ Back", "ถัดไป →": "Next →", "ไม่ต้องสมัครสมาชิก · ไม่ต้องใช้บัตรเครดิต · แพลนส่งถึงอีเมลของคุณ": "No sign-up · No credit card · Plan sent to your inbox", "ยังไม่กำหนดวัน": "Dates not set", "กรุณาเลือกวันไปและวันกลับ หรือติ๊กว่ายังไม่แน่ใจ": "Please pick your dates, or tick “not sure yet”", "กรุณาใส่งบต่อคน": "Please enter a budget per person", "กรุณากรอกชื่อ": "Please enter your name", "กรุณากรอกอีเมลให้ถูกต้อง": "Please enter a valid email", "อีเมลผิด? แก้แล้วส่งใหม่": "Wrong email? Fix it and resend", "Naviqo ทดลองใช้ฟรี": "Naviqo Free Trial", "เมนูหลัก": "Main menu", "Naviqo หน้าแรก": "Naviqo home", "ฟีเจอร์": "Features", "แพ็กเกจ": "Plans", "ติดต่อ": "Contact", "ทดลองฟรี": "Try free", "ใหม่ · ให้เราวางแพลนเที่ยวให้คุณฟรี": "New · Get a free trip plan from us", "ทริปในฝัน": "Your dream trip", "วางแผนเสร็จในที่เดียว": "planned in one place", "บอกเราว่าอยากไปไหน กี่วัน งบเท่าไหร่ Naviqo จะจัดแพลนเที่ยวที่ลงตัวส่งถึงอีเมลคุณ": "Tell us where, how many days and your budget. Naviqo builds a trip plan that fits and sends it to your inbox.", "ขอแพลนเที่ยวฟรี": "Get a free trip plan", "ดูแพ็กเกจ ›": "See plans ›", "Naviqo · ทริปของฉัน": "Naviqo · My trips", "ทริปของฉัน": "My trips", "เชียงใหม่": "Chiang Mai", "15–17 ม.ค. · 2 คน": "Jan 15–17 · 2 people", "โตเกียว": "Tokyo", "เม.ย. · 4 คน": "Apr · 4 people", "เกาะกูด": "Koh Kood", "ร่างแพลน": "Draft plan", "+ ขอแพลนใหม่": "+ New plan", "แพลนพร้อมแล้ว": "Plan ready", "เชียงใหม่ 3 วัน 2 คืน": "Chiang Mai 3 days 2 nights", "ตะลุยกิน คาเฟ่": "Food & cafés", "งบ ~8,500 ฿/คน": "Budget ~฿8,500/person", "เช่ารถขับเอง": "Self-drive rental", "วันที่ 1": "Day 1", "คาเฟ่วิวดอยสุเทพ": "Doi Suthep view café", "ข้าวซอยร้านดังนิมมาน": "Khao soi in Nimman", "วัดพระธาตุดอยสุเทพ": "Wat Phra That Doi Suthep", "ถนนคนเดินวันอาทิตย์": "Sunday Walking Street", "งบต่อคน": "Budget per person", "ที่พัก": "Stay", "อาหาร": "Food", "เดินทาง": "Transport", "กิจกรรม": "Activities", "รวม": "Total", "8,450 ฿": "฿8,450", "ทำไมต้อง Naviqo": "Why Naviqo", "ทุกอย่างที่ทริปต้องมี ในแพลนเดียว": "Everything your trip needs, in one plan", "ไม่ต้องเปิดสิบแท็บหาข้อมูลเองอีกต่อไป": "No more juggling ten tabs to research it yourself", "แพลนรายวันครบ": "Full day-by-day plan", "ที่เที่ยว ที่กิน และเวลาเดินทาง เรียงให้เป็นวันต่อวัน": "Sights, food and travel times laid out day by day", "ตรงงบ ตรงสไตล์": "Fits your budget and style", "จัดตามงบ จำนวนคน และสไตล์ที่คุณชอบ ไม่ใช่แพลนสำเร็จรูป": "Built around your budget, group size and the way you like to travel, not a template", "ส่งถึงอีเมล": "Sent to your email", "ได้แพลนพร้อมใช้ในกล่องจดหมาย เปิดดูได้ทุกที่ระหว่างทริป": "Get a ready-to-use plan in your inbox, open it anywhere on the trip", "เริ่มฟรีวันนี้ อัปเกรดเมื่อพร้อม": "Start free today, upgrade when you're ready", "แพ็กเกจแบบชำระเงินกำลังจะมาเร็ว ๆ นี้": "Paid plans are coming soon", "เปิดให้ใช้แล้ว": "Available now", "฿0": "฿0", "/ เดือน": "/ month", "แพลนเที่ยวรายวัน 1 ทริป": "Day-by-day plan for 1 trip", "จัดตามงบและสไตล์ของคุณ": "Tailored to your budget and style", "ส่งแพลนให้ทางอีเมล": "Plan delivered by email", "ทดลองใช้ฟรี": "Try it free", "฿—": "฿—", "ทุกอย่างใน Free": "Everything in Free", "ขอแพลนได้ไม่จำกัด แก้ไขได้": "Unlimited plans with edits", "แนะนำที่พักและการเดินทางละเอียด": "Detailed stay and transport picks", "เร็ว ๆ นี้": "Coming soon", "ติดต่อเรา": "Contact us", "ทุกอย่างใน Pro": "Everything in Pro", "ทริปกลุ่มใหญ่และทริปบริษัท": "Large groups and company trips", "ผู้ดูแลทริปโดยเฉพาะ": "Dedicated trip manager", "บอกเราคร่าว ๆ ว่าอยากเที่ยวแบบไหน": "Tell us roughly how you like to travel", "กรอกรายละเอียดแล้วกดส่ง ทีม Naviqo จะส่งแพลนเที่ยวกลับไปทางอีเมล": "Fill in the details and send. The Naviqo team will email your trip plan back to you.", "ชื่อ": "Name", "ชื่อของคุณ": "Your name", "อีเมล": "Email", "อยากไปที่ไหน": "Where do you want to go?", "เช่น เชียงใหม่ หรือ โตเกียว ญี่ปุ่น": "e.g. Chiang Mai or Tokyo, Japan", "วันเดินทาง": "Travel date", "เลือกวันเดินทาง": "Pick a travel date", "เดือนก่อน": "Previous month", "เดือนถัดไป": "Next month", "อา": "Su", "จ": "Mo", "อ": "Tu", "พ": "We", "พฤ": "Th", "ศ": "Fr", "ส": "Sa", "ล้าง": "Clear", "วันนี้": "Today", "จำนวนวัน": "Number of days", "1 วัน (ไปเช้าเย็นกลับ)": "1 day (day trip)", "2 วัน 1 คืน": "2 days 1 night", "3 วัน 2 คืน": "3 days 2 nights", "4 วัน 3 คืน": "4 days 3 nights", "5 วัน 4 คืน": "5 days 4 nights", "6–7 วัน": "6–7 days", "มากกว่า 1 สัปดาห์": "More than 1 week", "ไปกี่คน": "How many people?", "เที่ยวคนเดียว": "Solo", "2 คน": "2 people", "3–4 คน": "3–4 people", "5–8 คน": "5–8 people", "มากกว่า 8 คน": "More than 8 people", "ไปกับใคร": "Who are you going with?", "คนเดียว": "Solo", "คู่รัก": "Partner", "เพื่อน": "Friends", "ครอบครัว": "Family", "ครอบครัวมีเด็กเล็ก": "Family with young kids", "ทีมงาน / บริษัท": "Team / company", "งบต่อคน (ไม่รวมตั๋วเครื่องบิน)": "Budget per person (excl. flights)", "ต่ำกว่า 3,000 บาท": "Under ฿3,000", "3,000–7,000 บาท": "฿3,000–7,000", "7,000–15,000 บาท": "฿7,000–15,000", "15,000–30,000 บาท": "฿15,000–30,000", "มากกว่า 30,000 บาท": "Over ฿30,000", "สไตล์การเที่ยว": "Travel style", "ชิล พักผ่อน": "Chill and relax", "ธรรมชาติ ทะเล ภูเขา": "Nature, sea and mountains", "เมือง ช้อปปิ้ง": "Cities and shopping", "วัฒนธรรม ประวัติศาสตร์": "Culture and history", "ผจญภัย กิจกรรม": "Adventure and activities", "ผสมหลายแบบ": "A mix of everything", "ขอบคุณที่ใช้ Naviqo": "Thanks for using Naviqo", "เราได้รับคำขอของคุณเรียบร้อยแล้ว แพลนเที่ยวจะส่งไปที่": "We've got your request. Your trip plan is on its way to", "เปิดกล่องจดหมาย แพลนมักมาถึงภายในไม่กี่นาที": "Check your inbox. Plans usually arrive within a few minutes.", "ถ้าไม่เห็น ให้ดูในจดหมายขยะ (Spam) หรือแท็บโปรโมชัน แล้วกด “ไม่ใช่สแปม”": "Don't see it? Check Spam or the Promotions tab and tap “Not spam”.", "อยากปรับแพลนตรงไหน ตอบกลับอีเมลนั้นได้เลย": "Want changes? Just reply to that email.", "ขอแพลนอีกทริป": "Plan another trip", "มีอะไรที่เราควรรู้ไหม": "Anything we should know?", "เลือกได้หลายข้อ ไม่เลือกก็ได้": "pick any, or none", "คนที่ไปด้วย": "Who's coming", "แพ้ถั่ว": "Nut allergy", "แพ้กุ้ง / อาหารทะเล": "Shrimp / seafood allergy", "มังสวิรัติ / วีแกน": "Vegetarian / vegan", "ฮาลาล": "Halal", "ความต้องการพิเศษ": "Special needs", "ถ้ามี": "optional", "เช่น แพ้อาหาร มีผู้สูงอายุ กลัวความสูง": "e.g. food allergies, older travellers, fear of heights", "เสร็จ": "Done", "ไม่ทานเนื้อวัว": "No beef", "ไม่ทานเผ็ด": "No spicy food", "มีผู้สูงอายุ": "Older travellers", "มีเด็กเล็ก": "Young kids", "กลัวความสูง": "Afraid of heights", "เดินไม่สะดวก / ใช้รถเข็น": "Limited walking / wheelchair", "เมารถ เมาเรือ": "Motion sickness", "ไม่ชอบตื่นเช้า": "Not a morning person", "อื่น ๆ (ถ้ามี)": "Anything else (optional)", "เช่น อยากไปคาเฟ่วิวภูเขา มีวันเกิดแฟนระหว่างทริป": "e.g. mountain-view cafés, a partner's birthday during the trip", "เลือกวันไป และวันกลับ": "Pick departure and return dates", "เลือกวันไป": "Pick departure date", "เลือกวันกลับ": "Pick return date", "เลือกเมือง": "Pick a city", "พิมพ์ชื่อเมืองหรือสถานที่": "Type a city or place", "ที่อื่น": "Somewhere else", "กรุณาบอกที่ที่อยากไป": "Please tell us where you want to go", "พิมพ์ประเทศหรือเมือง เช่น ญี่ปุ่น หรือ โอซาก้า": "Type a country or city, e.g. Japan or Osaka", "ยอดนิยม": "Popular", "เมืองใน": "Cities in", "ไม่เจอในรายการ พิมพ์ต่อได้เลย เราจะวางแผนตามที่พิมพ์": "Not in our list. Keep typing and we'll plan for what you wrote", "กรุณาเลือกวันไปและวันกลับ": "Please pick your departure and return dates", "ไทย": "Thailand", "ญี่ปุ่น": "Japan", "เกาหลีใต้": "South Korea", "ไต้หวัน": "Taiwan", "จีน": "China", "ฮ่องกง": "Hong Kong", "เวียดนาม": "Vietnam", "สิงคโปร์": "Singapore", "มาเลเซีย": "Malaysia", "อินโดนีเซีย": "Indonesia", "ลาว": "Laos", "ฝรั่งเศส": "France", "อิตาลี": "Italy", "สวิตเซอร์แลนด์": "Switzerland", "อังกฤษ": "United Kingdom", "ออสเตรเลีย": "Australia", "สหรัฐอเมริกา": "United States", "ประเทศอื่น": "Other country", "กรุงเทพฯ": "Bangkok", "ภูเก็ต": "Phuket", "กระบี่": "Krabi", "พัทยา": "Pattaya", "หัวหิน": "Hua Hin", "เชียงราย": "Chiang Rai", "เกาะสมุย": "Koh Samui", "น่าน": "Nan", "เขาใหญ่": "Khao Yai", "โตเกียว": "Tokyo", "โอซาก้า": "Osaka", "เกียวโต": "Kyoto", "ฮอกไกโด": "Hokkaido", "ฟุกุโอกะ": "Fukuoka", "โอกินาวา": "Okinawa", "นาโกย่า": "Nagoya", "โซล": "Seoul", "ปูซาน": "Busan", "เชจู": "Jeju", "ไทเป": "Taipei", "ไถจง": "Taichung", "เกาสง": "Kaohsiung", "เซี่ยงไฮ้": "Shanghai", "ปักกิ่ง": "Beijing", "ฉงชิ่ง": "Chongqing", "เฉิงตู": "Chengdu", "คุนหมิง": "Kunming", "มาเก๊า": "Macau", "ดานัง": "Da Nang", "ฮอยอัน": "Hoi An", "ฮานอย": "Hanoi", "ซาปา": "Sa Pa", "โฮจิมินห์": "Ho Chi Minh City", "ฟู้โกว๊ก": "Phu Quoc", "กัวลาลัมเปอร์": "Kuala Lumpur", "ปีนัง": "Penang", "ลังกาวี": "Langkawi", "บาหลี": "Bali", "จาการ์ตา": "Jakarta", "หลวงพระบาง": "Luang Prabang", "วังเวียง": "Vang Vieng", "เวียงจันทน์": "Vientiane", "ปารีส": "Paris", "นีซ": "Nice", "โรม": "Rome", "มิลาน": "Milan", "เวนิส": "Venice", "ฟลอเรนซ์": "Florence", "ซูริก": "Zurich", "อินเทอร์ลาเคน": "Interlaken", "ลูเซิร์น": "Lucerne", "ลอนดอน": "London", "เอดินบะระ": "Edinburgh", "ซิดนีย์": "Sydney", "เมลเบิร์น": "Melbourne", "นิวยอร์ก": "New York", "ลอสแอนเจลิส": "Los Angeles", "ซานฟรานซิสโก": "San Francisco", "เลือกได้หลายแบบ": "pick as many as you like", "ไม่เลือกก็ได้ เราจะจัดให้หลากหลาย": "Leave it blank and we'll mix it up", "ประหยัด / โฮสเทล": "Budget / hostel", "โรงแรมระดับกลาง": "Mid-range hotel", "โรงแรมหรู / รีสอร์ต": "Luxury hotel / resort", "บ้านพัก / วิลล่า": "House / villa", "จองไว้แล้ว": "Already booked", "การเดินทางที่นั่น": "Getting around there", "ขนส่งสาธารณะ": "Public transport", "ขับรถตัวเองไป": "Drive my own car", "รถรับส่ง / แท็กซี่": "Transfers / taxi", "ให้ Naviqo แนะนำ": "Let Naviqo suggest", "รายละเอียดเพิ่มเติม (ถ้ามี)": "More details (optional)", "เช่น อยากไปคาเฟ่วิวภูเขา ไม่ชอบตื่นเช้า มีผู้สูงอายุไปด้วย": "e.g. mountain-view cafés, not a morning person, travelling with older parents", "ทีมงานจะส่งแพลนเที่ยวกลับไปทางอีเมลที่คุณกรอก ไม่มีค่าใช้จ่าย ไม่ต้องใช้บัตร": "Our team will email your trip plan to the address you entered. Free, no card needed.", "วางแผนเที่ยวง่าย ๆ ตรงงบ ตรงสไตล์ ส่งถึงอีเมลคุณ": "Simple trip planning that fits your budget and style, sent to your inbox", "ติดต่อเรา:": "Contact us:", "ช่องทางติดต่อ Naviqo": "Naviqo contact channels", "© 2026 Naviqo สงวนลิขสิทธิ์": "© 2026 Naviqo. All rights reserved.", "ติดตามเราได้ทุกช่องทาง": "Follow us everywhere", "จ่ายครั้งเดียวต่อทริป ไม่ใช่รายเดือน แพ็กเกจแบบชำระเงินเปิดเร็ว ๆ นี้": "Pay once per trip, not monthly. Paid plans open soon.", "ไม่มีค่าสมาชิก ไม่ต่ออายุอัตโนมัติ ·": "No subscription, no auto-renewal ·", "ไม่มีค่าสมาชิก ไม่ต่ออายุอัตโนมัติ · ": "No subscription, no auto-renewal · ", "/ ทริป": "/ trip", "แพลนเที่ยวรายวันแบบพื้นฐาน": "Basic day-by-day plan", "แพลนรายวันแบบละเอียด": "Detailed day-by-day plan", "แก้ไขแพลนได้ 1 รอบ": "1 round of edits", "แนะนำที่พักและการเดินทาง": "Stay and transport picks", "คุ้มสุด": "Best value", "เพิ่มจาก Plus แค่ 30 บาท": "Just ฿30 more than Plus", "ทุกอย่างใน Plus": "Everything in Plus", "แก้ไขแพลนได้ไม่จำกัด": "Unlimited edits", "แยกงบละเอียดทุกหมวด": "Full budget breakdown", "แนะนำร้านอาหารทุกวัน": "Restaurant picks for every day", "ไฟล์ PDF ดูได้แบบออฟไลน์": "PDF you can use offline", "นโยบายการคืนเงิน": "Refund Policy", "ข้อกำหนดการใช้บริการ": "Terms of Service", "นโยบายความเป็นส่วนตัว": "Privacy Policy", "นโยบาย": "Policies", "แพ็กเกจรายเดือน ยกเลิกได้ทุกเมื่อ ·": "Monthly plans, cancel anytime ·", "แพ็กเกจรายเดือน ยกเลิกได้ทุกเมื่อ · ": "Monthly plans, cancel anytime · ", "กรุณาเลือกวันเดินทาง": "Please pick a travel date", "กำลังส่ง...": "Sending...", "ส่งไม่สำเร็จ ลองอีกครั้งนะ": "Couldn't send. Please try again.", "จองสิทธิ์ล่วงหน้า": "Pre-order", "แพลนเที่ยวรายวัน ส่งทางอีเมล": "Day-by-day plan by email", "ตอบกลับอีเมลเพื่อขอปรับแพลนได้": "Reply to the email to ask for changes", "แพลนเป็นไฟล์ PDF จัดหน้าสวย พิมพ์ได้": "Plan as a polished, printable PDF", "เปิดดูออฟไลน์ได้ระหว่างทริป": "Open it offline during the trip", "เว็บแพลนส่วนตัว กดดูได้แบบ interactive": "Your own interactive plan web page", "ค่าเดินทางและวิธีที่ดีที่สุดระหว่างแต่ละที่": "Travel cost and best way between each stop", "พยากรณ์อากาศช่วงวันที่ไป": "Weather forecast for your travel dates", "แผนที่เส้นทางของแต่ละวัน": "Map of each day's route", "แชร์ลิงก์ให้คนที่ไปด้วยได้": "Share the link with your travel companions"};
   window.nqT=function(s){return window.NQ_LANG==="en"&&D[s]?D[s]:s;};
   window.NQ_D=D;
   var ATTR=["placeholder","aria-label","title"];

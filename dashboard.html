@@ -44,6 +44,7 @@ h2{font-size:16px;margin:0;letter-spacing:-.01em}
 .fdrop{margin-left:162px;font-size:12px;color:var(--ink-3)}
 .fdrop b{color:var(--ink-2)}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+.kpis.k5{grid-template-columns:repeat(5,minmax(0,1fr))}
 .kpi .l{color:var(--ink-3);font-size:13px;font-weight:600}
 .kpi .v{font-size:30px;font-weight:700;letter-spacing:-.02em;margin:4px 0 2px}
 .kpi .d{font-size:12px;color:var(--ink-3)}
@@ -96,7 +97,7 @@ tr:last-child td{border-bottom:0}
 .login{max-width:360px;margin:12vh auto 0;text-align:center}
 .login input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin:14px 0 10px}
 .err{color:var(--bad);font-size:14px;min-height:20px}
-@media (max-width:900px){.top{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){.top{grid-template-columns:1fr}.kpis,.kpis.k5{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.grid{grid-template-columns:1fr}.grid .wide{grid-column:auto}.fstep{grid-template-columns:96px minmax(0,1fr) 52px}.fdrop{margin-left:108px}.hero .big{font-size:46px}}
 </style>
 </head>
@@ -155,7 +156,8 @@ tr:last-child td{border-bottom:0}
     </div>
 
     <div class="sec-title">คนที่จองแพ็กเกจจ่ายเงิน (Plus / Pro)</div>
-    <div class="kpis">
+    <div class="kpis k5">
+      <div class="card kpi"><div class="l">ลงชื่อรอเปิดขาย</div><div class="v num" id="w-all">–</div><div class="d" id="w-alld"></div></div>
       <div class="card kpi"><div class="l">จองล่วงหน้าทั้งหมด</div><div class="v num" id="p-all">–</div><div class="d" id="p-alld"></div></div>
       <div class="card kpi"><div class="l">Plus ฿99 (PDF)</div><div class="v num" id="p-plus">–</div><div class="d" id="p-plusd"></div></div>
       <div class="card kpi"><div class="l">Pro ฿129 (เว็บส่วนตัว)</div><div class="v num" id="p-pro">–</div><div class="d" id="p-prod"></div></div>
@@ -294,6 +296,8 @@ tr:last-child td{border-bottom:0}
     $("p-plus").textContent=fmt(t.plus);$("p-plusd").textContent=pct(t.plus,n,0)+" ของคนที่จอง";
     $("p-pro").textContent=fmt(t.pro);$("p-prod").textContent=pct(t.pro,n,0)+" ของคนที่จอง";
     $("p-rate").textContent=pct(n,t.visitors);
+    var W=j.waitlist||{};$("w-all").textContent=fmt(W.total||0);
+    $("w-alld").textContent="Plus "+fmt(W.plus||0)+" · Pro "+fmt(W.pro||0)+" · "+fmt(W.emails||0)+" อีเมลไม่ซ้ำ";
     ranked("g-theme",P.themes,n,TH);ranked("g-pdest",P.destinations,n);
     var R=P.recent||[];$("n-prows").textContent=R.length?fmt(R.length)+" รายการ":"";$("pempty").hidden=!!R.length;
     $("prows").innerHTML=R.map(function(r){var a=r.answers||{},d=[];
@@ -347,7 +351,7 @@ tr:last-child td{border-bottom:0}
   if(/[?&]demo\b/.test(location.search)){var S=[],t=bkk(new Date());for(var i=40;i>=0;i--){var v=Math.round(20+30*Math.random()+i%7*3);S.push({day:addDays(t,-i),visitors:v,views:v+8,requests:Math.round(v*.08*Math.random()*2)})}
     var tr=S.reduce(function(a,x){return a+x.requests},0);$("login").hidden=true;$("app").hidden=false;
     render({totals:{visitors:1240,views:1630,requests:tr},series:S,destinations:[["เชียงใหม่",31],["ภูเก็ต",18],["โตเกียว",14],["กระบี่",9],["โซล",6]],styles:[["อาหารและคาเฟ่",29],["ธรรมชาติ ทะเล ภูเขา",22],["ชิล ๆ พักผ่อน",17]],travelWith:[["คู่รัก",34],["เพื่อน",25],["ครอบครัว",12]],budgets:[["3,000–7,000 บาท",30],["7,000–15,000 บาท",28],["ต่ำกว่า 3,000 บาท",9]],lengths:[["3 วัน 2 คืน",40],["2 วัน 1 คืน",18],["4 วัน 3 คืน",12]],needs:[["มีผู้สูงอายุ",14],["แพ้กุ้ง / อาหารทะเล",9],["ไม่ทานเผ็ด",7]],langs:[["th",70],["en",8]],statuses:[["sent",74],["failed",3],["skipped",1]],sources:[["direct",900],["instagram",420],["tiktok",210],["facebook",100]],recent:[]});
-    premium({totals:{visitors:1240,premium:46,premiumEmails:44,plus:17,pro:29},premium:{themes:[["web-sky",14],["pdf-minimal",9],["web-night",8],["pdf-ocean",6],["web-pastel",7],["pdf-vintage",2]],destinations:[["โตเกียว",12],["เชียงใหม่",9],["โซล",7]],recent:[{created_at:new Date().toISOString(),name:"ตัวอย่าง",email:"demo@example.com",tier:"pro",theme:"web-sky",destination:"โตเกียว",start_date:"2027-03-02",end_date:"2027-03-06",people:"2",travel_with:"คู่รัก",answers:{budget:"15,000–30,000 บาท",pace:"สบาย ๆ",style:["อาหารและคาเฟ่"],details:"อยากไปร้านราเมงดัง"}}]}});
+    premium({waitlist:{total:83,plus:31,pro:52,emails:79},totals:{visitors:1240,premium:46,premiumEmails:44,plus:17,pro:29},premium:{themes:[["web-sky",14],["pdf-minimal",9],["web-night",8],["pdf-ocean",6],["web-pastel",7],["pdf-vintage",2]],destinations:[["โตเกียว",12],["เชียงใหม่",9],["โซล",7]],recent:[{created_at:new Date().toISOString(),name:"ตัวอย่าง",email:"demo@example.com",tier:"pro",theme:"web-sky",destination:"โตเกียว",start_date:"2027-03-02",end_date:"2027-03-06",people:"2",travel_with:"คู่รัก",answers:{budget:"15,000–30,000 บาท",pace:"สบาย ๆ",style:["อาหารและคาเฟ่"],details:"อยากไปร้านราเมงดัง"}}]}});
     $("upd").textContent="ข้อมูลตัวอย่าง ไม่ใช่ของจริง";return}
   if(pw()) load(); else $("login").hidden=false;
 })();

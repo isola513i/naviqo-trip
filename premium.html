@@ -634,7 +634,7 @@ a.back.lnk{border:0;background:none;color:var(--accent)}
         $("payNote").textContent=nqT("ชำระครั้งเดียวต่อทริป ผ่าน Stripe ด้วยบัตรหรือพร้อมเพย์ ไม่ต่ออายุอัตโนมัติ");
         $("testNote").hidden=!PAY.test;themes();
       }).catch(function(){});
-      if(/[?&]canceled=1/.test(location.search)){var cn=document.createElement("p");cn.className="cancel-note";cn.textContent=nqT("ยกเลิกการชำระเงินแล้ว ยังไม่มีการตัดเงิน กรอกใหม่แล้วลองอีกครั้งได้เลย");f.insertBefore(cn,f.firstChild);}
+      if(/[?&]canceled=1/.test(location.search)){var cn=document.createElement("p");cn.className="cancel-note";cn.textContent=(window.nqT||String)("ยกเลิกการชำระเงินแล้ว ยังไม่มีการตัดเงิน กรอกใหม่แล้วลองอีกครั้งได้เลย");f.insertBefore(cn,f.firstChild);}
       kids();themes();
     })();
     </script>

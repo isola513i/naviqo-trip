@@ -1,4 +1,4 @@
-// Naviqo Stripe webhook (prepared, inactive). It stays off and answers 503 until the owner sets
+// Naviqo Stripe webhook. It stays off and answers 503 until the owner sets
 // STRIPE_WEBHOOK_SECRET in Supabase. It verifies Stripe's signature, ignores replays and duplicate
 // events, and only touches the Naviqo trip_orders / trip_stripe_events tables.
 import { createClient } from "npm:@supabase/supabase-js@2";
@@ -46,10 +46,18 @@ Deno.serve(async (req) => {
 
   try {
     const o = ev.data?.object ?? {};
-    if (ev.type === "checkout.session.completed" && o.payment_status === "paid") {
-      await db.from("trip_orders").update({ status: "paid", paid_at: new Date().toISOString(),
-        stripe_payment_intent_id: o.payment_intent ?? null, updated_at: new Date().toISOString() })
+    if ((ev.type === "checkout.session.completed" && o.payment_status === "paid") || ev.type === "checkout.session.async_payment_succeeded") {
+      const { data: rows } = await db.from("trip_orders").select("id,amount_thb,premium_request_id")
         .eq("stripe_checkout_session_id", o.id).eq("status", "pending");
+      for (const row of rows ?? []) {
+        if (o.currency !== "thb" || o.amount_total !== row.amount_thb * 100) {
+          console.error("stripe-webhook amount mismatch", row.id);
+          continue;
+        }
+        await db.from("trip_orders").update({ status: "paid", paid_at: new Date().toISOString(),
+          stripe_payment_intent_id: o.payment_intent ?? null, updated_at: new Date().toISOString() }).eq("id", row.id).eq("status", "pending");
+        if (row.premium_request_id) await db.from("trip_premium_requests").update({ status: "paid" }).eq("id", row.premium_request_id);
+      }
     } else if (ev.type === "checkout.session.expired" || ev.type === "checkout.session.async_payment_failed") {
       await db.from("trip_orders").update({ status: ev.type.endsWith("expired") ? "canceled" : "failed", updated_at: new Date().toISOString() })
         .eq("stripe_checkout_session_id", o.id).eq("status", "pending");

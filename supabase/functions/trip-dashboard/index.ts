@@ -75,7 +75,7 @@ Deno.serve(async (req) => {
     db.from("trip_plan_requests").select("id,created_at,name,email,destination,start_date,days,people,travel_with,budget,style,needs,end_date,stay,transport,details,status,error,sent_at,lang")
       .gte("created_at", since).order("created_at", { ascending: false }).limit(5000),
     db.from("trip_page_views").select("created_at,lang,referrer,utm_source,visitor").gte("created_at", since).limit(50000),
-    db.from("trip_premium_requests").select("id,created_at,tier,theme,name,email,destination,start_date,end_date,people,travel_with,lang,answers")
+    db.from("trip_premium_requests").select("id,created_at,tier,theme,name,email,destination,start_date,end_date,people,travel_with,lang,answers,status")
       .gte("created_at", since).order("created_at", { ascending: false }).limit(5000),
   ]);
   const R = reqs ?? [], V = views ?? [], P = prem ?? [];
@@ -105,7 +105,8 @@ Deno.serve(async (req) => {
     totals: { requests: R.length, views: V.length, visitors: visitors.size,
       emails: new Set(R.map((r) => String(r.email).toLowerCase())).size,
       premium: P.length, plus: tiers.plus ?? 0, pro: tiers.pro ?? 0,
-      premiumEmails: new Set(P.map((p) => String(p.email).toLowerCase())).size },
+      premiumEmails: new Set(P.map((p) => String(p.email).toLowerCase())).size,
+      paid: P.filter((p) => p.status === "paid").length },
     premium: { tiers: top(tiers), themes: top(themes), destinations: top(premDest, 10), recent: P.slice(0, 100) },
     series, destinations: top(dest, 12), styles: top(style), travelWith: top(withWho), budgets: top(budget),
     lengths: top(days), needs: top(needs, 12), langs: top(lang), statuses: top(status), sources: top(source, 8),

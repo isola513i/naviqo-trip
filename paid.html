@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ชำระเงินเรียบร้อย · Naviqo</title><meta name="robots" content="noindex">
+<script>(function(){var q=(location.search.match(/[?&]lang=(th|en)/)||[])[1],s=null;try{s=localStorage.getItem("nq_lang")}catch(e){}document.documentElement.lang=q||s||"th";})();</script>
+<style>*{box-sizing:border-box}:root{--bg:#fff;--soft:#f3f8fd;--ink:#0b1b2b;--ink2:#4a5d70;--ink3:#7c8ea1;--line:#dbe7f3;--accent:#2a8cf0}
+@media (prefers-color-scheme:dark){:root{--bg:#07111c;--soft:#0b1826;--ink:#eef5fc;--ink2:#a9bcd0;--ink3:#7f93a8;--line:#1a2e44;--accent:#4aa3ff}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Noto Sans Thai","Sukhumvit Set",Arial,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}header,main,footer{max-width:720px;margin:0 auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding-top:20px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.home{font-weight:700;font-size:20px;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+.lang{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer}
+h1{font-size:30px;letter-spacing:-.02em;margin:32px 0 4px}.upd{color:var(--ink3);font-size:14px;margin:0 0 20px}
+h2{font-size:18px;margin:28px 0 6px}p,li{color:var(--ink2);font-size:16px}ul{padding-left:20px}
+footer{margin-top:48px;padding-top:20px;padding-bottom:40px;border-top:1px solid var(--line);font-size:14px;color:var(--ink3);display:flex;flex-wrap:wrap;gap:6px 16px}
+footer a{color:var(--ink2)}[data-l]{display:none}html[lang=th] [data-l=th],html[lang=en] [data-l=en]{display:block}
+html[lang=th] span[data-l=th],html[lang=en] span[data-l=en]{display:inline}</style></head><body>
+<header><a class="home" href="/">naviqo</a><button class="lang" id="lang" type="button">EN / TH</button></header>
+<main><div data-l="th"><h1>ขอบคุณที่สั่ง Naviqo <span class="tier"></span></h1><p>เราได้รับคำสั่งซื้อของคุณแล้ว ใบเสร็จจาก Stripe จะส่งไปที่อีเมลที่คุณกรอก</p><h2>ต่อจากนี้</h2><ul><li>ทีม Naviqo จะเริ่มทำแพลนตามข้อมูลและธีมที่คุณเลือก แล้วส่งให้ทางอีเมล</li><li>ถ้าจ่ายด้วยพร้อมเพย์ ระบบอาจใช้เวลายืนยันสักครู่</li><li>ถ้าไม่เห็นอีเมลจากเรา ให้ดูในจดหมายขยะ (Spam) แล้วกด “ไม่ใช่สแปม”</li></ul><p>มีคำถามหรืออยากขอคืนเงิน อีเมลหาเราได้ที่ <a href='mailto:arti.techstudio.team@gmail.com'>arti.techstudio.team@gmail.com</a> ดู<a href='/refund'>นโยบายการคืนเงิน</a></p><p><a href='/'>กลับหน้าแรก</a></p></div><div data-l="en"><h1>Thanks for ordering Naviqo <span class="tier"></span></h1><p>We've received your order. Stripe will email your receipt to the address you entered.</p><h2>What happens next</h2><ul><li>The Naviqo team will build your plan from your answers and chosen theme, then email it to you.</li><li>If you paid with PromptPay, confirmation can take a moment.</li><li>Don't see our email? Check Spam and tap “Not spam”.</li></ul><p>Questions or a refund? Email <a href='mailto:arti.techstudio.team@gmail.com'>arti.techstudio.team@gmail.com</a>. See our <a href='/refund'>Refund Policy</a>.</p><p><a href='/'>Back to home</a></p></div></main>
+<footer><a href="/refund"><span data-l="th">นโยบายการคืนเงิน</span><span data-l="en">Refund Policy</span></a><a href="/terms"><span data-l="th">ข้อกำหนดการใช้บริการ</span><span data-l="en">Terms of Service</span></a><a href="/privacy"><span data-l="th">นโยบายความเป็นส่วนตัว</span><span data-l="en">Privacy Policy</span></a><span>© 2026 Naviqo · <a href="mailto:arti.techstudio.team@gmail.com">arti.techstudio.team@gmail.com</a></span></footer>
+<script>document.getElementById("lang").onclick=function(){var l=document.documentElement.lang==="en"?"th":"en";document.documentElement.lang=l;try{localStorage.setItem("nq_lang",l)}catch(e){}document.title=(l==="en"?'Payment received':'ชำระเงินเรียบร้อย')+" · Naviqo";};
+if(document.documentElement.lang==="en")document.title='Refund Policy'+" · Naviqo";</script>
+<script>(function(){var t=(location.search.match(/[?&]tier=(plus|pro)/)||[])[1];document.querySelectorAll(".tier").forEach(function(e){e.textContent=t==="plus"?"Plus":t==="pro"?"Pro":"";});})();</script>
+</body></html>

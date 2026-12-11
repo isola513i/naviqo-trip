@@ -290,7 +290,7 @@ tr:last-child td{border-bottom:0}
   var TH={"pdf-minimal":"PDF มินิมอล","pdf-ocean":"PDF ทะเลฟ้า","pdf-vintage":"PDF วินเทจ","web-sky":"เว็บ ฟ้าใส","web-night":"เว็บ กลางคืน","web-pastel":"เว็บ พาสเทล",plus:"Plus",pro:"Pro"};
   function premium(j){
     var t=j.totals||{},P=j.premium||{tiers:[],themes:[],destinations:[],recent:[]},n=t.premium||0;
-    $("p-all").textContent=fmt(n);$("p-alld").textContent=fmt(t.premiumEmails||0)+" อีเมลไม่ซ้ำ";
+    $("p-all").textContent=fmt(n);$("p-alld").textContent=fmt(t.premiumEmails||0)+" อีเมลไม่ซ้ำ · จ่ายแล้ว "+fmt(t.paid||0);
     $("p-plus").textContent=fmt(t.plus);$("p-plusd").textContent=pct(t.plus,n,0)+" ของคนที่จอง";
     $("p-pro").textContent=fmt(t.pro);$("p-prod").textContent=pct(t.pro,n,0)+" ของคนที่จอง";
     $("p-rate").textContent=pct(n,t.visitors);

@@ -28,7 +28,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-b
 .side a.on{background:var(--accent);color:#fff}.side a.on svg{opacity:1}
 .side a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .main{min-width:0;display:grid;gap:36px}
-.sec{display:grid;gap:16px;scroll-margin-top:20px;min-width:0}
+.sec{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;scroll-margin-top:20px;min-width:0}.sec>*{min-width:0}
 .sec>.sec-title{margin:0 2px -4px}
 header{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:20px}
 header h1{font-size:24px;margin:0;letter-spacing:-.02em}
@@ -130,7 +130,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .login{max-width:360px;margin:12vh auto 0;text-align:center}
 .login input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin:14px 0 10px}
 .err{color:var(--bad);font-size:14px;min-height:20px}
-@media (max-width:900px){.layout{grid-template-columns:1fr;gap:16px}.side{flex-direction:row;overflow-x:auto;top:0;z-index:5;margin:0 -20px;padding:8px 20px;border-radius:0;border-width:0 0 1px;background:var(--bg);scrollbar-width:none}.side::-webkit-scrollbar{display:none}.side .st{display:none}.side a{padding:7px 12px;border-radius:999px;font-size:13px;background:var(--card);border:1px solid var(--line)}.side a.on{border-color:var(--accent)}.side a svg{display:none}.sec{scroll-margin-top:64px}.main{gap:28px}.top{grid-template-columns:1fr}.kpis,.kpis.k5{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){.layout{grid-template-columns:minmax(0,1fr);gap:16px}.side{flex-direction:row;overflow-x:auto;top:0;z-index:5;margin:0 -20px;padding:8px 20px;border-radius:0;border-width:0 0 1px;background:var(--bg);scrollbar-width:none}.side::-webkit-scrollbar{display:none}.side .st{display:none}.side a{padding:7px 12px;border-radius:999px;font-size:13px;background:var(--card);border:1px solid var(--line)}.side a.on{border-color:var(--accent)}.side a svg{display:none}.sec{scroll-margin-top:64px}.main{gap:28px}.top{grid-template-columns:1fr}.kpis,.kpis.k5{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.grid,.grid.two-col{grid-template-columns:1fr}.grid .wide{grid-column:auto}.fstep{grid-template-columns:96px minmax(0,1fr) 52px}.fdrop{margin-left:108px}.hero .big{font-size:46px}}
 </style>
 </head>

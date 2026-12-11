@@ -71,14 +71,15 @@ Deno.serve(async (req) => {
   }
 
   const since = new Date(Date.now() - 90 * 86400000).toISOString();
-  const [{ data: reqs }, { data: views }, { data: prem }] = await Promise.all([
+  const [{ data: reqs }, { data: views }, { data: prem }, { data: wait }] = await Promise.all([
     db.from("trip_plan_requests").select("id,created_at,name,email,destination,start_date,days,people,travel_with,budget,style,needs,end_date,stay,transport,details,status,error,sent_at,lang")
       .gte("created_at", since).order("created_at", { ascending: false }).limit(5000),
     db.from("trip_page_views").select("created_at,lang,referrer,utm_source,visitor").gte("created_at", since).limit(50000),
     db.from("trip_premium_requests").select("id,created_at,tier,theme,name,email,destination,start_date,end_date,people,travel_with,lang,answers,status")
       .gte("created_at", since).order("created_at", { ascending: false }).limit(5000),
+    db.from("trip_premium_waitlist").select("created_at,email,tier,lang").order("created_at", { ascending: false }).limit(5000),
   ]);
-  const R = reqs ?? [], V = views ?? [], P = prem ?? [];
+  const R = reqs ?? [], V = views ?? [], P = prem ?? [], W = wait ?? [];
   const tiers: Record<string, number> = {}, themes: Record<string, number> = {}, premDest: Record<string, number> = {};
   for (const p of P) { bump(tiers, p.tier); bump(themes, p.theme); bump(premDest, String(p.destination).trim().toLowerCase()); }
   const byDay: Record<string, { req: number; views: number; visitors: Set<string> }> = {};
@@ -108,6 +109,8 @@ Deno.serve(async (req) => {
       premiumEmails: new Set(P.map((p) => String(p.email).toLowerCase())).size,
       paid: P.filter((p) => p.status === "paid").length },
     premium: { tiers: top(tiers), themes: top(themes), destinations: top(premDest, 10), recent: P.slice(0, 100) },
+    waitlist: { total: W.length, plus: W.filter((w) => w.tier === "plus").length, pro: W.filter((w) => w.tier === "pro").length,
+      emails: new Set(W.map((w) => String(w.email).toLowerCase())).size, recent: W.slice(0, 100) },
     series, destinations: top(dest, 12), styles: top(style), travelWith: top(withWho), budgets: top(budget),
     lengths: top(days), needs: top(needs, 12), langs: top(lang), statuses: top(status), sources: top(source, 8),
     recent: R.slice(0, 100),

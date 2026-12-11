@@ -112,7 +112,7 @@ tr:last-child td{border-bottom:0}
 
   <div id="app" hidden>
     <header>
-      <div><h1>Naviqo Smoke Test</h1><div class="sub">ข้อมูล 90 วันล่าสุด · <span id="upd"></span></div></div>
+      <div><h1>Naviqo Smoke Test</h1><div class="sub">ข้อมูล 90 วันล่าสุด · ไม่นับการเข้าเว็บจากเครื่องนี้ · <span id="upd"></span></div></div>
       <span class="sp"></span>
       <button class="btn" id="ref">รีเฟรช</button><button class="btn" id="out">ออก</button>
     </header>
@@ -289,7 +289,7 @@ tr:last-child td{border-bottom:0}
     $("upd").textContent="อัปเดต "+new Date().toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit"});
   }
   function load(){
-    return call({}).then(function(j){$("login").hidden=true;$("app").hidden=false;render(j)})
+    return call({}).then(function(j){try{localStorage.setItem("nq_owner","1")}catch(e){}$("login").hidden=true;$("app").hidden=false;render(j)})
       .catch(function(e){ if(/password/.test(e.message)){sessionStorage.removeItem("nq_dash");$("app").hidden=true;$("login").hidden=false;
         $("lerr").textContent=e.message==="dashboard password not set"?"ยังไม่ได้ตั้งรหัสผ่านแดชบอร์ด":(pw()?"":"รหัสผ่านไม่ถูกต้อง")} else alert("โหลดข้อมูลไม่สำเร็จ: "+e.message)});
   }

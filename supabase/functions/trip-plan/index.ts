@@ -9,7 +9,7 @@ const MODELS = (Deno.env.get("AI_MODEL") ?? "")
   .split(",").map((m) => m.trim()).filter(Boolean)
   .concat(["anthropic/claude-haiku-5.5", "google/gemini-2.5-flash-lite", "google/gemini-3.1-flash-lite", "anthropic/claude-haiku-4.5"])
   .filter((m, i, a) => a.indexOf(m) === i);
-const SITE = "https://naviqo-trip.vercel.app";
+const SITE = Deno.env.get("SITE_URL") ?? "https://www.naviqotrip.com";
 
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
   auth: { persistSession: false },
@@ -112,7 +112,38 @@ ${tips ? `<tr><td style="padding-top:22px;font:700 17px -apple-system,Segoe UI,s
   return { subject: T.sub, html, text };
 }
 
+// Sends through Resend when RESEND_API_KEY and MAIL_FROM are set (domain verified in Resend),
+// otherwise through Gmail SMTP. If Resend fails, it falls back to Gmail so a plan is never lost.
 async function sendMail(to: string, m: { subject: string; html: string; text: string }) {
+  const key = Deno.env.get("RESEND_API_KEY");
+  const from = Deno.env.get("MAIL_FROM"); // e.g. hello@naviqotrip.com
+  if (key && from) {
+    try {
+      await sendResend(key, from, to, m);
+      return;
+    } catch (e) {
+      if (!Deno.env.get("GMAIL_APP_PASSWORD")) throw e;
+      console.error("resend failed, falling back to gmail:", String(e).slice(0, 300));
+    }
+  }
+  await sendGmail(to, m);
+}
+
+async function sendResend(key: string, from: string, to: string, m: { subject: string; html: string; text: string }) {
+  const replyTo = Deno.env.get("MAIL_REPLY_TO") ?? Deno.env.get("GMAIL_USER") ?? "arti.techstudio.team@gmail.com";
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      from: `Naviqo <${from}>`, to: [to], reply_to: replyTo, subject: m.subject, html: m.html, text: m.text,
+      headers: { "List-Unsubscribe": `<mailto:${replyTo}?subject=unsubscribe>` },
+    }),
+    signal: AbortSignal.timeout(15000),
+  });
+  if (!res.ok) throw new Error(`resend ${res.status}: ${(await res.text()).slice(0, 200)}`);
+}
+
+async function sendGmail(to: string, m: { subject: string; html: string; text: string }) {
   const user = Deno.env.get("GMAIL_USER") ?? "arti.techstudio.team@gmail.com";
   const pass = Deno.env.get("GMAIL_APP_PASSWORD");
   if (!pass) throw new Error("GMAIL_APP_PASSWORD is not set");

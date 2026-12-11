@@ -6,7 +6,8 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
   auth: { persistSession: false },
 });
-const SITE = "https://naviqo-trip.vercel.app";
+const SITE = "https://www.naviqotrip.com";
+const SITES = [SITE, "https://naviqotrip.com", "https://naviqo-trip.vercel.app"];
 const PRICES: Record<string, { thb: number; th: string; en: string }> = {
   plus: { thb: 99, th: "Naviqo Plus · แพลนเที่ยวไฟล์ PDF (1 ทริป)", en: "Naviqo Plus · PDF trip plan (1 trip)" },
   pro: { thb: 129, th: "Naviqo Pro · เว็บแพลนส่วนตัว (1 ทริป)", en: "Naviqo Pro · Private interactive plan site (1 trip)" },
@@ -15,7 +16,7 @@ const THEMES = ["pdf-minimal", "pdf-ocean", "pdf-vintage", "web-sky", "web-night
 
 function cors(req: Request) {
   const o = req.headers.get("origin") ?? "";
-  const allow = o === SITE || /^https:\/\/naviqo-trip-[a-z0-9-]+\.vercel\.app$/.test(o) ? o : SITE;
+  const allow = SITES.includes(o) || /^https:\/\/naviqo-trip-[a-z0-9-]+\.vercel\.app$/.test(o) ? o : SITE;
   return { "Access-Control-Allow-Origin": allow, "Access-Control-Allow-Headers": "content-type, authorization, apikey, x-client-info",
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS", "Vary": "Origin", "Content-Type": "application/json" };
 }
@@ -76,6 +77,8 @@ Deno.serve(async (req) => {
   }
 
   const price = PRICES[tier];
+  const origin = req.headers.get("origin") ?? "";
+  const base = SITES.includes(origin) ? origin : SITE;
   const { data: order, error: e2 } = await db.from("trip_orders").insert({
     premium_request_id: pr.id, tier, amount_thb: price.thb, email,
   }).select("id").single();
@@ -98,8 +101,8 @@ Deno.serve(async (req) => {
       "metadata[tier]": tier,
       "payment_intent_data[metadata][order_id]": order.id,
       locale: lang === "en" ? "en" : "th",
-      success_url: `${SITE}/paid?tier=${tier}&session_id={CHECKOUT_SESSION_ID}${lang === "en" ? "&lang=en" : ""}`,
-      cancel_url: `${SITE}/premium?tier=${tier}&canceled=1${lang === "en" ? "&lang=en" : ""}`,
+      success_url: `${base}/paid?tier=${tier}&session_id={CHECKOUT_SESSION_ID}${lang === "en" ? "&lang=en" : ""}`,
+      cancel_url: `${base}/premium?tier=${tier}&canceled=1${lang === "en" ? "&lang=en" : ""}`,
       expires_at: String(Math.floor(Date.now() / 1000) + 60 * 60),
     }, `naviqo-order-${order.id}`);
     await db.from("trip_orders").update({ stripe_checkout_session_id: s.id, updated_at: new Date().toISOString() }).eq("id", order.id);

@@ -513,5 +513,15 @@ footer{border-top:1px solid var(--line);padding:40px 0 44px;font-size:13px;color
 w.addEventListener("change",function(){if(w.value==="คนเดียว")p.value="เที่ยวคนเดียว";else if(p.value==="เที่ยวคนเดียว")p.value="2 คน";});
 p.addEventListener("change",function(){if(p.value==="เที่ยวคนเดียว")w.value="คนเดียว";else if(w.value==="คนเดียว")w.value=p.value==="2 คน"?"คู่รัก":"เพื่อน";});})();
 </script>
+<script>
+(function(){try{
+  if(navigator.webdriver) return;
+  var v=localStorage.getItem("nq_vid"); if(!v){v=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem("nq_vid",v);}
+  var u=new URLSearchParams(location.search);
+  fetch("https://ehuqjvohwwcqedljaywf.supabase.co/rest/v1/trip_page_views",{method:"POST",keepalive:true,
+    headers:{"apikey":"sb_publishable_C03oJlNPK4bU4DDEuLog3A_NJQ5kO1J","Authorization":"Bearer sb_publishable_C03oJlNPK4bU4DDEuLog3A_NJQ5kO1J","Content-Type":"application/json","Prefer":"return=minimal"},
+    body:JSON.stringify({lang:window.NQ_LANG||"th",path:location.pathname.slice(0,200),referrer:(document.referrer||"").slice(0,300)||null,utm_source:(u.get("utm_source")||"").slice(0,100)||null,visitor:v.slice(0,40)})}).catch(function(){});
+}catch(e){}})();
+</script>
 </body>
 </html>

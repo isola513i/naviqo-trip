@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Naviqo แดชบอร์ด</title>
+<link rel="icon" type="image/png" href="/assets/favicon-256.png">
+<style>
+:root{--bg:#f4f8fd;--card:#fff;--ink:#10243f;--ink-2:#45566e;--ink-3:#8796ab;--line:#e3ecf7;--accent:#2a8cf0;--sky:#e8f3ff;--ok:#1f9d63;--warn:#c98a0b;--bad:#d64545}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1522;--card:#111f31;--ink:#eaf2fc;--ink-2:#b4c3d6;--ink-3:#7f91a8;--line:#1f3149;--sky:#16324f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Thai",Inter,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 16px 60px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+header h1{font-size:22px;margin:0;letter-spacing:-.02em}
+header .sp{flex:1}
+.btn{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:999px;cursor:pointer}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.muted{color:var(--ink-3);font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.kpi .v{font-size:30px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi .l{color:var(--ink-3);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-top:12px}
+h2{font-size:15px;margin:0 0 10px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 40px;gap:8px;align-items:center;margin:6px 0;font-size:14px}
+.bar .t{position:relative;padding:3px 8px;border-radius:8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.bar .t i{position:absolute;inset:0 auto 0 0;background:var(--sky);border-radius:8px;z-index:0}
+.bar .t span{position:relative}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.chart{width:100%;height:180px}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--ink-2);margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--ink-3);font-weight:600;font-size:12px;padding:8px 6px;border-bottom:1px solid var(--line)}
+td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--sky);color:var(--accent);white-space:nowrap}
+.pill.sent{background:rgba(31,157,99,.12);color:var(--ok)}
+.pill.failed{background:rgba(214,69,69,.12);color:var(--bad)}
+.pill.skipped{background:rgba(201,138,11,.14);color:var(--warn)}
+.scroll{overflow-x:auto}
+.login{max-width:360px;margin:12vh auto 0;text-align:center}
+.login input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin:14px 0 10px}
+.err{color:var(--bad);font-size:14px;min-height:20px}
+.small{font-size:12px;color:var(--ink-3)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="login" class="login" hidden>
+    <h1 style="margin:0;font-size:24px">Naviqo แดชบอร์ด</h1>
+    <p class="muted" style="margin:6px 0 0">สำหรับเจ้าของเท่านั้น</p>
+    <form id="lf"><input id="pw" type="password" autocomplete="current-password" placeholder="รหัสผ่านแดชบอร์ด" required>
+    <button class="btn pri" style="width:100%;padding:12px">เข้าสู่ระบบ</button></form>
+    <p class="err" id="lerr"></p>
+  </div>
+
+  <div id="app" hidden>
+    <header><h1>Naviqo Smoke Test</h1><span class="sp"></span><span class="muted" id="upd"></span>
+      <button class="btn" id="ref">รีเฟรช</button><button class="btn" id="out">ออก</button></header>
+    <div class="kpis">
+      <div class="card kpi"><div class="v" id="k-vis">–</div><div class="l">ผู้เข้าชม (คน)</div></div>
+      <div class="card kpi"><div class="v" id="k-views">–</div><div class="l">การเปิดหน้าเว็บ</div></div>
+      <div class="card kpi"><div class="v" id="k-req">–</div><div class="l">คำขอแพลน</div></div>
+      <div class="card kpi"><div class="v" id="k-conv">–</div><div class="l">อัตรากรอกฟอร์ม (คำขอ ÷ ผู้เข้าชม)</div></div>
+      <div class="card kpi"><div class="v" id="k-sent">–</div><div class="l">ส่งแพลนสำเร็จ</div></div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <h2>รายวัน (90 วันล่าสุด)</h2>
+      <svg class="chart" id="chart" preserveAspectRatio="none"></svg>
+      <div class="legend"><span><i style="background:#a9d2fb"></i>ผู้เข้าชม</span><span><i style="background:var(--accent)"></i>คำขอแพลน</span></div>
+    </div>
+    <div class="grid">
+      <div class="card"><h2>ปลายทางยอดนิยม</h2><div id="g-dest"></div></div>
+      <div class="card"><h2>สไตล์การเที่ยว</h2><div id="g-style"></div></div>
+      <div class="card"><h2>ไปกับใคร</h2><div id="g-with"></div></div>
+      <div class="card"><h2>งบต่อคน</h2><div id="g-budget"></div></div>
+      <div class="card"><h2>จำนวนวัน</h2><div id="g-len"></div></div>
+      <div class="card"><h2>มาจากไหน</h2><div id="g-src"></div></div>
+      <div class="card"><h2>ภาษา</h2><div id="g-lang"></div></div>
+      <div class="card"><h2>สถานะการส่ง</h2><div id="g-status"></div></div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <h2>คำขอล่าสุด</h2>
+      <div class="scroll"><table><thead><tr><th>เวลา</th><th>ชื่อ / อีเมล</th><th>ปลายทาง</th><th>รายละเอียด</th><th>สถานะ</th></tr></thead><tbody id="rows"></tbody></table></div>
+      <p class="small" id="empty" hidden>ยังไม่มีคำขอ</p>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var API="https://ehuqjvohwwcqedljaywf.supabase.co/functions/v1/trip-dashboard";
+  var KEY="sb_publishable_C03oJlNPK4bU4DDEuLog3A_NJQ5kO1J";
+  var $=function(id){return document.getElementById(id)};
+  var ST={new:"ใหม่",processing:"กำลังทำ",sent:"ส่งแล้ว",failed:"ส่งไม่สำเร็จ",skipped:"ข้าม"};
+  var LG={th:"ไทย",en:"อังกฤษ"};
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function pw(){return sessionStorage.getItem("nq_dash")||""}
+  function call(body){
+    body.password=pw();
+    return fetch(API,{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY,"Authorization":"Bearer "+KEY},body:JSON.stringify(body)})
+      .then(function(r){return r.json().then(function(j){if(!r.ok) throw new Error(j.error||("HTTP "+r.status)); return j;})});
+  }
+  function bars(el,list,map){
+    var max=list.reduce(function(m,x){return Math.max(m,x[1])},0)||1;
+    $(el).innerHTML=list.length?list.map(function(x){var k=map?(map[x[0]]||x[0]):x[0];
+      return '<div class="bar"><div class="t"><i style="width:'+(x[1]/max*100)+'%"></i><span>'+esc(k)+'</span></div><b>'+x[1]+'</b></div>'}).join(""):'<p class="small">ยังไม่มีข้อมูล</p>';
+  }
+  function chart(series){
+    var svg=$("chart"),W=svg.clientWidth||600,H=180,pad=22;
+    if(!series.length){svg.innerHTML='<text x="10" y="90" fill="currentColor" font-size="13" opacity=".5">ยังไม่มีข้อมูล</text>';return}
+    var days=[],d0=new Date(series[0].day),d1=new Date(series[series.length-1].day),m={};
+    series.forEach(function(s){m[s.day]=s});
+    for(var d=new Date(d0);d<=d1;d.setDate(d.getDate()+1)){var k=d.toISOString().slice(0,10);days.push(m[k]||{day:k,requests:0,visitors:0})}
+    var max=Math.max(1,Math.max.apply(null,days.map(function(x){return Math.max(x.visitors,x.requests)})));
+    var bw=(W-10)/days.length,out="";
+    days.forEach(function(x,i){
+      var h1=(x.visitors/max)*(H-pad),h2=(x.requests/max)*(H-pad),xx=5+i*bw;
+      out+='<rect x="'+(xx+bw*.1)+'" y="'+(H-pad-h1)+'" width="'+(bw*.8)+'" height="'+h1+'" rx="2" fill="#a9d2fb"><title>'+x.day+' ผู้เข้าชม '+x.visitors+'</title></rect>';
+      out+='<rect x="'+(xx+bw*.3)+'" y="'+(H-pad-h2)+'" width="'+(bw*.4)+'" height="'+h2+'" rx="2" fill="#2a8cf0"><title>'+x.day+' คำขอ '+x.requests+'</title></rect>';
+    });
+    var lab=function(s){var p=s.split("-");return +p[2]+"/"+(+p[1])};
+    out+='<text x="5" y="'+(H-5)+'" font-size="11" fill="currentColor" opacity=".55">'+lab(days[0].day)+'</text>';
+    out+='<text x="'+(W-5)+'" y="'+(H-5)+'" font-size="11" text-anchor="end" fill="currentColor" opacity=".55">'+lab(days[days.length-1].day)+'</text>';
+    out+='<text x="'+(W-5)+'" y="12" font-size="11" text-anchor="end" fill="currentColor" opacity=".55">สูงสุด '+max+'</text>';
+    svg.setAttribute("viewBox","0 0 "+W+" "+H);svg.innerHTML=out;
+  }
+  function when(iso){return new Date(iso).toLocaleString("th-TH",{timeZone:"Asia/Bangkok",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}
+  function render(j){
+    var t=j.totals,sent=(j.statuses.find(function(x){return x[0]==="sent"})||[0,0])[1];
+    $("k-vis").textContent=t.visitors.toLocaleString(); $("k-views").textContent=t.views.toLocaleString();
+    $("k-req").textContent=t.requests.toLocaleString(); $("k-sent").textContent=sent.toLocaleString();
+    $("k-conv").textContent=t.visitors?((t.requests/t.visitors*100).toFixed(1)+"%"):"–";
+    chart(j.series); bars("g-dest",j.destinations); bars("g-style",j.styles); bars("g-with",j.travelWith);
+    bars("g-budget",j.budgets); bars("g-len",j.lengths); bars("g-src",j.sources); bars("g-lang",j.langs,LG); bars("g-status",j.statuses,ST);
+    $("empty").hidden=!!j.recent.length;
+    $("rows").innerHTML=j.recent.map(function(r){
+      var info=[r.days,r.people,r.travel_with,r.budget,r.style].filter(Boolean).map(esc).join(" · ")+(r.details?'<div class="small">'+esc(r.details)+'</div>':"");
+      var st='<span class="pill '+esc(r.status)+'">'+esc(ST[r.status]||r.status)+'</span>'+(r.error?'<div class="small">'+esc(r.error)+'</div>':"")+
+        ((r.status==="failed"||r.status==="skipped")?'<div><button class="btn" data-retry="'+esc(r.id)+'" style="margin-top:6px;padding:4px 10px;font-size:12px">ส่งใหม่</button></div>':"");
+      return '<tr><td style="white-space:nowrap">'+when(r.created_at)+'</td><td>'+esc(r.name)+'<div class="small">'+esc(r.email)+'</div></td><td>'+esc(r.destination)+
+        '<div class="small">'+(r.start_date?esc(r.start_date)+" · ":"")+esc(LG[r.lang]||r.lang)+'</div></td><td>'+info+'</td><td>'+st+'</td></tr>'}).join("");
+    $("upd").textContent="อัปเดต "+new Date().toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit"});
+  }
+  function load(){
+    return call({}).then(function(j){$("login").hidden=true;$("app").hidden=false;render(j)})
+      .catch(function(e){ if(/password/.test(e.message)){sessionStorage.removeItem("nq_dash");$("app").hidden=true;$("login").hidden=false;
+        $("lerr").textContent=e.message==="dashboard password not set"?"ยังไม่ได้ตั้งรหัสผ่านแดชบอร์ด":(pw()?"":"รหัสผ่านไม่ถูกต้อง")} else alert("โหลดข้อมูลไม่สำเร็จ: "+e.message)});
+  }
+  $("lf").addEventListener("submit",function(e){e.preventDefault();sessionStorage.setItem("nq_dash",$("pw").value);$("lerr").textContent="กำลังตรวจสอบ...";
+    load().then(function(){if(!$("app").hidden)$("lerr").textContent="";else if(!$("lerr").textContent||$("lerr").textContent==="กำลังตรวจสอบ...")$("lerr").textContent="รหัสผ่านไม่ถูกต้อง"})});
+  $("ref").onclick=load;
+  $("out").onclick=function(){sessionStorage.removeItem("nq_dash");location.reload()};
+  $("rows").addEventListener("click",function(e){var b=e.target.closest("[data-retry]");if(!b)return;b.disabled=true;b.textContent="กำลังส่ง...";
+    call({action:"retry",id:b.dataset.retry}).then(function(){setTimeout(load,4000)})});
+  if(pw()) load(); else $("login").hidden=false;
+})();
+</script>
+</body>
+</html>

@@ -92,7 +92,11 @@ a{text-decoration:none}
  .accsoft{background:#132743!important;border-color:#24406b!important}
  .chip{background:#1b2a44!important;color:#c9d5e6!important}
  .obtn{border-color:#2f4466!important;color:#c9d5e6!important}
+ .logo-l{display:none!important}
+ .logo-d{display:block!important}
 }
+[data-ogsc] .logo-l{display:none!important}
+[data-ogsc] .logo-d{display:block!important}
 [data-ogsc] .ink{color:#eef3fb!important}
 [data-ogsc] .tx{color:#c9d5e6!important}
 [data-ogsc] .mute{color:#93a4bc!important}
@@ -172,10 +176,12 @@ const TXT = {
 
 export type Action = "pro" | "another" | "fb_great" | "fb_ok" | "fb_bad" | "follow_fb" | "follow_ig" | "follow_tt";
 
-/** Header banner: white Naviqo logo baked onto navy, so it looks the same in light and dark mode. */
+/** Header: navy banner with the white logo in light mode; in dark mode (where the app tells the email)
+ *  only the white logo on the dark card. Gmail never tells the email, so it keeps the banner. */
 export const LOGO = "https://www.naviqotrip.com/assets/email-header.png";
+export const LOGO_DARK = "https://www.naviqotrip.com/assets/email-logo-dark.png";
 
-export function renderEmail(r: Row, p: Row, link: (a: Action) => string, opts: { logo?: string } = {}) {
+export function renderEmail(r: Row, p: Row, link: (a: Action) => string, opts: { logo?: string; logoDark?: string } = {}) {
   const th = r.lang !== "en";
   const T = th ? TXT.th : TXT.en;
   const badge = `<span class="accsoft acc" style="display:inline-block;background:${L.accSoft};border:1px solid ${L.accLine};color:${L.acc};font-weight:700;font-size:13px;line-height:1;padding:7px 11px;border-radius:999px;margin:0 6px 6px 0;white-space:nowrap">${h(T.badge)}</span>`;
@@ -271,7 +277,7 @@ export function renderEmail(r: Row, p: Row, link: (a: Action) => string, opts: {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="card" style="max-width:600px;background:${L.card};border-radius:22px">
 <tr><td class="px" style="padding:24px 26px 30px;font-family:${F};word-break:keep-all">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
-<tr><td><img src="${opts.logo ?? LOGO}" width="540" alt="Naviqo" style="display:block;width:100%;max-width:540px;height:auto;border:0;outline:none;text-decoration:none;border-radius:14px;color:#102444;font-weight:800;font-size:22px"></td></tr>
+<tr><td><img class="logo-l" src="${opts.logo ?? LOGO}" width="540" alt="Naviqo" style="display:block;width:100%;max-width:540px;height:auto;border:0;outline:none;text-decoration:none;border-radius:14px;color:#102444;font-weight:800;font-size:22px"><!--[if !mso]><!--><div class="logo-d" style="display:none;mso-hide:all"><img src="${opts.logoDark ?? LOGO_DARK}" width="125" height="45" alt="Naviqo" style="display:block;width:125px;height:45px;margin:4px 0 2px;border:0;outline:none;text-decoration:none;color:#ffffff;font-weight:800;font-size:22px"></div><!--<![endif]--></td></tr>
 <tr><td class="tx" style="padding-top:26px;font-size:15px;line-height:1.6;color:${L.body}">${tt(T.hi(r.name))}<br>${tt(T.ready)}</td></tr>
 <tr><td class="ink h1" style="padding-top:14px;font-weight:800;font-size:25px;line-height:1.35;color:${L.ink}">${h(p.title)}</td></tr>
 <tr><td style="padding-top:12px">${chips}</td></tr>

@@ -1,5 +1,10 @@
 {
   "cleanUrls": true,
+  "redirects": [
+    { "source": "/fb1", "destination": "/?utm_source=facebook&utm_medium=group&utm_campaign=fb_test_1&utm_content=japan2026#start", "permanent": false },
+    { "source": "/fb2", "destination": "/?utm_source=facebook&utm_medium=group&utm_campaign=fb_test_1&utm_content=tokyo_around#start", "permanent": false },
+    { "source": "/fb3", "destination": "/?utm_source=facebook&utm_medium=group&utm_campaign=fb_test_1&utm_content=japan_talon#start", "permanent": false }
+  ],
   "headers": [
     {
       "source": "/(.*)",

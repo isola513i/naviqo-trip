@@ -1147,5 +1147,23 @@ p.addEventListener("change",function(){if(p.value==="เที่ยวคนเ
 <script>(function(){var r=document.documentElement,b=document.querySelectorAll(".thm");function lab(){var d=r.getAttribute("data-theme")==="dark",en=r.lang==="en";b.forEach(function(x){x.setAttribute("aria-label",d?(en?"Switch to light theme":"เปลี่ยนเป็นธีมสว่าง"):(en?"Switch to dark theme":"เปลี่ยนเป็นธีมมืด"));x.title=x.getAttribute("aria-label")})}b.forEach(function(x){x.addEventListener("click",function(){var t=r.getAttribute("data-theme")==="dark"?"light":"dark";r.setAttribute("data-theme",t);try{localStorage.setItem("nq_theme",t)}catch(e){}lab()})});lab();document.addEventListener("nq:lang",lab);new MutationObserver(lab).observe(r,{attributes:true,attributeFilter:["lang"]})})()</script><script>(function(){var m=document.getElementById("doneMail"),g=document.getElementById("openGmail"),o=document.getElementById("openOutlook"),a=document.getElementById("again");
 function up(){var e=(m.textContent||"").trim().toLowerCase(),d=e.split("@")[1]||"";var isG=/^(gmail|googlemail)\.com$/.test(d),isO=/^(outlook|hotmail|live|msn)\.[a-z.]+$/.test(d);g.hidden=!isG;o.hidden=!isO;a.classList.toggle("alt",isG||isO);}
 new MutationObserver(up).observe(m,{childList:true,characterData:true,subtree:true});up();})()</script>
+<script>
+// Thank-you note for the one-click feedback buttons in the plan email (?fb=great|ok|bad).
+(function(){try{
+  var u=new URLSearchParams(location.search),f=u.get("fb"),en=window.NQ_LANG==="en";
+  var M={great:en?"Thanks! We're glad the plan fits.":"ขอบคุณที่บอกเรา ดีใจที่แพลนนี้ตรงใจ",
+    ok:en?"Thanks for the feedback. Reply to the plan email to tell us what to change.":"ขอบคุณสำหรับ feedback ถ้าอยากให้ปรับตรงไหน ตอบกลับอีเมลแพลนได้เลย",
+    bad:en?"Sorry the plan isn't right yet. Reply to the plan email with what to change, and we'll fix it.":"ขอโทษที่แพลนยังไม่ตรงใจ ตอบกลับอีเมลแพลนแล้วบอกเราได้เลยว่าอยากให้ปรับตรงไหน เราจะแก้ให้"};
+  if(!M[f]) return;
+  u.delete("fb"); history.replaceState(null,"",location.pathname+(u.toString()?"?"+u:"")+location.hash);
+  var d=document.createElement("div"); d.setAttribute("role","status");
+  d.style.cssText="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;max-width:min(92vw,460px);background:#0f2240;color:#fff;font:600 15px/1.5 system-ui,sans-serif;padding:14px 44px 14px 18px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25)";
+  d.textContent=M[f];
+  var x=document.createElement("button"); x.type="button"; x.setAttribute("aria-label",en?"Close":"ปิด"); x.textContent="×";
+  x.style.cssText="position:absolute;right:10px;top:8px;background:none;border:0;color:#fff;font:400 22px/1 system-ui;cursor:pointer";
+  x.onclick=function(){d.remove();}; d.appendChild(x); document.body.appendChild(d);
+  setTimeout(function(){d.remove();},9000);
+}catch(e){}})();
+</script>
 </body>
 </html>
